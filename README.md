@@ -1,0 +1,46 @@
+# Paws & Pickup website
+
+Marketing site for **Paws & Pickup**, a residential pet waste removal business in Clinton Township, MI
+(TanStack Start + React 19 + Tailwind 4, built with Vite).
+
+```bash
+npm install
+npm run dev          # preview at http://localhost:3000 (port may differ)
+npm run build        # production build (regenerates robots.txt / sitemap first)
+npm run typecheck && npm run lint
+npm run check        # pre-launch checklist + leftover-content scan
+```
+
+## Where things live
+
+| What                                                                      | Where                                                                    |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Business details, service areas, hours, social, form endpoint, SEO domain | `src/config/site.config.json`                                            |
+| Default copy (hero, about, FAQs, CTA, SEO title/description)              | `src/config/defaults.ts`                                                 |
+| The five service pages' content                                           | `src/lib/services-data.ts`                                               |
+| Homepage sections / shared components                                     | `src/components/site/`                                                   |
+| Routes                                                                    | `src/routes/` (`/`, `/service-areas`, `/services/*`)                     |
+| Colors & fonts                                                            | `src/styles.css` (tokens)                                                |
+| Logo, favicons, OG image                                                  | `public/images/brand/`, `public/favicon*`, `public/apple-touch-icon.png` |
+| Photo sources / licensing                                                 | `docs/IMAGE-CREDITS.md`                                                  |
+
+## Quote form
+
+`form.provider` is `"demo"`: **nothing is transmitted and success is never shown** — visitors are told
+the form isn't live and are given the phone number and email. To go live, create a form endpoint owned by
+Paws & Pickup, then in `site.config.json` set either
+`"provider": "formspree", "formspreeId": "<id>"` or `"provider": "ghl-webhook", "webhookUrl": "https://…"`,
+and set `"showDemoNotice": false`.
+
+## Launch checklist
+
+1. Buy the domain, then set `seo.siteUrl` (e.g. `"https://yourdomain.com"`, no trailing slash) in
+   `site.config.json`. This **enables indexing**: `npm run build` then writes an open `robots.txt`, a
+   `sitemap.xml`, canonical tags, `og:url` and absolute URLs in structured data, and removes the
+   `noindex` meta tag. While `siteUrl` is empty the site is `noindex` and `robots.txt` says `Disallow: /`.
+2. Connect the quote form (above).
+3. Confirm the phone number is the public business number.
+4. Add real social URLs to `business.social` (blank entries are hidden). Only full `https://` URLs.
+5. Decide whether to show the street address publicly (`business.showAddress`). Default: hidden.
+6. Replace stock photos with real Paws & Pickup photos when available (`public/images/`).
+7. Run `npm run check`, `npm run typecheck`, `npm run lint`, `npm run build`.
