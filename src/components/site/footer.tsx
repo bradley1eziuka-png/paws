@@ -155,6 +155,14 @@ export function Footer() {
           <p className="text-xs text-white/70">
             Pet Waste Removal · Clinton Township, MI · Serving Macomb County
           </p>
+          <a
+            href="https://getarclo.com"
+            target="_blank"
+            rel="noopener"
+            className="text-xs text-white/70 transition-colors hover:text-accent"
+          >
+            Website by Arclo
+          </a>
         </div>
       </div>
     </footer>
