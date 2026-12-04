@@ -1,37 +1,43 @@
-import { CalendarClock, Dog, Home, MapPin, Repeat, Sun } from "lucide-react";
+import { CalendarClock, Clock, Dog, Home, Repeat, Sun } from "lucide-react";
 
 import { SectionHeading } from "./section-heading";
 
 const REASONS = [
   {
-    icon: CalendarClock,
-    title: "Flexible Scheduling Options",
-    description: "Weekly, twice-weekly, biweekly or monthly visits, built around your household.",
-  },
-  {
-    icon: Home,
-    title: "Locally Owned & Operated",
-    description: "Based in Clinton Township and proud to serve our Macomb County neighbors.",
-  },
-  {
-    icon: Repeat,
-    title: "One-Time & Recurring Cleanups",
-    description: "Need one visit or ongoing service? Choose what works for you.",
-  },
-  {
-    icon: Dog,
-    title: "Single-Dog & Multi-Dog Households",
-    description: "Whether you have one pup or a pack, we'll help find the right fit.",
-  },
-  {
-    icon: MapPin,
-    title: "Cleanup Throughout Residential Yards",
-    description: "Front yards, backyards, side yards and other applicable areas.",
+    icon: Clock,
+    title: "Save Time on an Unpleasant Chore",
+    description:
+      "Picking up after your dog is nobody's favorite part of the week. Hand it off and spend that time on something you'd rather be doing.",
   },
   {
     icon: Sun,
-    title: "Open Seven Days a Week",
-    description: "We're available Monday through Sunday, 8 AM to 4 PM.",
+    title: "Enjoy Your Backyard Again",
+    description:
+      "Step outside, let the kids and dogs play and relax without constantly checking where you step.",
+  },
+  {
+    icon: CalendarClock,
+    title: "Flexible Pickup Frequencies",
+    description:
+      "Weekly, twice-weekly, biweekly or monthly visits, so the schedule matches your yard instead of the other way around.",
+  },
+  {
+    icon: Dog,
+    title: "Help for Multi-Dog Households",
+    description:
+      "More dogs means more to keep up with. We'll help you choose a schedule that fits a busier yard.",
+  },
+  {
+    icon: Repeat,
+    title: "Catch-Up Cleanups",
+    description:
+      "If waste has piled up, whether after a long winter or a busy few months, a one-time cleanup gets you back on track.",
+  },
+  {
+    icon: Home,
+    title: "Work With a Local Business",
+    description:
+      "Paws & Pickup is owned by Denzel Banks and based in Clinton Township. When you call, you're talking to a local business.",
   },
 ];
 
@@ -41,7 +47,7 @@ export function WhyChooseUs() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Why Choose Us"
-          title="More Time With Your Dog. Less Time Cleaning Up."
+          title="A Cleaner Backyard Without Another Chore"
           description="Pet waste removal built around the way you and your dogs actually live."
         />
 

@@ -6,9 +6,9 @@ import { IMAGE_ALTS } from "@/lib/services-data";
 import { ctaButton } from "./buttons";
 
 const TRUST = [
-  { icon: CalendarClock, label: "Flexible Pickup Schedules" },
   { icon: Home, label: "Locally Owned & Operated" },
-  { icon: Repeat, label: "One-Time & Recurring Service" },
+  { icon: CalendarClock, label: "Flexible Pickup Schedules" },
+  { icon: Clock, label: "Open Seven Days a Week" },
 ];
 
 // Full-bleed photo hero: eyebrow, H1, description, CTAs and trust indicators on
@@ -43,7 +43,7 @@ export function Hero() {
               {COPY.hero.eyebrow}
             </p>
 
-            <h1 className="font-display text-balance text-4xl font-black leading-[1.07] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="font-display text-balance text-[1.9rem] font-black leading-[1.1] tracking-tight text-white min-[360px]:text-4xl min-[360px]:leading-[1.07] sm:text-5xl lg:text-[3.5rem]">
               {COPY.hero.headline}
             </h1>
 
@@ -53,7 +53,7 @@ export function Hero() {
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href="/#quote" className={ctaButton({ variant: "lime", size: "lg" })}>
-                Get a Quote
+                Get My Quote
                 <ArrowRight className="size-4" />
               </a>
               <a

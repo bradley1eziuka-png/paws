@@ -10,6 +10,7 @@ import { siteConfig } from "@/config";
 import {
   BUSINESS_EMAIL,
   BUSINESS_NAME,
+  BUSINESS_OWNER,
   BUSINESS_PHONE,
   SERVICE_AREAS,
   SITE_URL,
@@ -42,7 +43,7 @@ export function pageHead({
   jsonLd?: string[];
 }) {
   const ogImage = absolute(seo.ogImage || image || IMAGES.hero);
-  const url = SITE_URL ? `${SITE_URL}${path === "/" ? "" : path}` : "";
+  const url = SITE_URL ? `${SITE_URL}${path}` : "";
   return {
     meta: [
       { title },
@@ -61,7 +62,9 @@ export function pageHead({
       { name: "twitter:image", content: ogImage },
     ],
     links: url ? [{ rel: "canonical", href: url }] : [],
-    scripts: (jsonLd ?? []).map((children) => ({ type: "application/ld+json", children })),
+    scripts: (jsonLd ?? [])
+      .filter(Boolean)
+      .map((children) => ({ type: "application/ld+json", children })),
   };
 }
 
@@ -81,7 +84,7 @@ export function localBusinessJsonLd() {
     description: HOME_DESCRIPTION,
     telephone: BUSINESS_PHONE,
     image: absolute(seo.ogImage || IMAGES.hero),
-    ...(SITE_URL && { url: SITE_URL }),
+    ...(SITE_URL && { url: `${SITE_URL}/` }),
     ...(BUSINESS_EMAIL && { email: BUSINESS_EMAIL }),
     address: {
       "@type": "PostalAddress",
@@ -91,8 +94,9 @@ export function localBusinessJsonLd() {
       ...(business.showAddress && a.zip && { postalCode: a.zip }),
       addressCountry: "US",
     },
+    ...(BUSINESS_OWNER && { founder: { "@type": "Person", name: BUSINESS_OWNER } }),
     ...(SERVICE_AREAS.length > 0 && {
-      areaServed: SERVICE_AREAS.map((name) => ({ "@type": "Place", name })),
+      areaServed: SERVICE_AREAS.map((name) => ({ "@type": "City", name })),
     }),
     openingHoursSpecification: [
       {
@@ -117,8 +121,36 @@ export function serviceJsonLd(service: ServiceConfig) {
     provider: BUSINESS_ID
       ? { "@type": "LocalBusiness", "@id": BUSINESS_ID, name: BUSINESS_NAME }
       : { "@type": "LocalBusiness", name: BUSINESS_NAME, telephone: BUSINESS_PHONE },
-    areaServed: SERVICE_AREAS.map((name) => ({ "@type": "Place", name })),
+    areaServed: SERVICE_AREAS.map((name) => ({ "@type": "City", name })),
     ...(SITE_URL && { url: `${SITE_URL}${service.path}` }),
+  });
+}
+
+// WebSite entity (name + canonical URL). Only emitted once a domain is set.
+export function websiteJsonLd() {
+  if (!SITE_URL) return "";
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: BUSINESS_NAME,
+    url: `${SITE_URL}/`,
+    publisher: { "@id": BUSINESS_ID },
+  });
+}
+
+// BreadcrumbList for inner pages: Home > (Services >) Page.
+export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
+  if (!SITE_URL) return "";
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...trail].map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      item: `${SITE_URL}${t.path}`,
+    })),
   });
 }
 

@@ -34,10 +34,12 @@ field (`_gotcha`) blocks simple bots.
 
 ## Launch checklist
 
-1. Buy the domain, then set `seo.siteUrl` (e.g. `"https://yourdomain.com"`, no trailing slash) in
-   `site.config.json`. This **enables indexing**: `npm run build` then writes an open `robots.txt`, a
-   `sitemap.xml`, canonical tags, `og:url` and absolute URLs in structured data, and removes the
-   `noindex` meta tag. While `siteUrl` is empty the site is `noindex` and `robots.txt` says `Disallow: /`.
+1. `seo.siteUrl` is set to the production domain (`https://www.pawsandpickupmi.com`, no trailing slash) in
+   `site.config.json`. This **enables indexing**: `npm run build` writes an open `robots.txt`, a
+   `sitemap.xml`, canonical tags, `og:url` and absolute URLs in structured data. If `siteUrl` is ever
+   emptied, the site goes back to `noindex` and `robots.txt` says `Disallow: /`.
+   **Vercel preview deployments** (`VERCEL_ENV=preview`) are always kept out of search: the build writes a
+   `Disallow: /` robots.txt with no sitemap, and the server adds `X-Robots-Tag: noindex, nofollow`.
 2. Confirm the quote form delivers (above).
 3. Confirm the phone number is the public business number.
 4. Add real social URLs to `business.social` (blank entries are hidden). Only full `https://` URLs.

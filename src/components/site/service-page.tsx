@@ -6,13 +6,44 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
+import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY } from "@/lib/site-config";
 import { isServiceEnabled, SERVICES, type ServiceConfig } from "@/lib/services-data";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
 
 // Generates a complete service page from a single ServiceConfig so all five
 // service pages share one cohesive layout, voice, and visual system.
+// Primary + secondary CTA pair. Same-day service leads with the phone number
+// because availability can only be confirmed by calling.
+function CtaPair({ service }: { service: ServiceConfig }) {
+  const call = service.primaryCta === "call";
+  const quoteBtn = (variant: "lime" | "outlineLight") => (
+    <a href="/#quote" className={ctaButton({ variant, size: "lg" })}>
+      {call ? "Get My Quote" : service.ctaLabel}
+      <ArrowRight className="size-4" />
+    </a>
+  );
+  const callBtn = (variant: "lime" | "outlineLight") => (
+    <a href={BUSINESS_PHONE_TEL} className={ctaButton({ variant, size: "lg" })}>
+      <Phone className="size-4" />
+      {call ? service.ctaLabel : `Call ${BUSINESS_PHONE}`}
+    </a>
+  );
+  return (
+    <>
+      <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        {call ? callBtn("lime") : quoteBtn("lime")}
+        {call ? quoteBtn("outlineLight") : callBtn("outlineLight")}
+      </div>
+      {call && (
+        <p className="mt-4 text-balance text-sm font-semibold text-white/85">
+          {BUSINESS_PHONE} &middot; Open Monday &ndash; Sunday, 8 AM &ndash; 4 PM
+        </p>
+      )}
+    </>
+  );
+}
+
 export function ServicePage({ service }: { service: ServiceConfig }) {
   return (
     <>
@@ -36,24 +67,12 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             {service.eyebrow}
           </p>
           <h1 className="font-display text-balance text-4xl font-black leading-[1.07] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            {service.title}
+            {service.h1}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
             {service.shortDescription}
           </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="/#quote" className={ctaButton({ variant: "lime", size: "lg" })}>
-              Get a Quote
-              <ArrowRight className="size-4" />
-            </a>
-            <a
-              href={BUSINESS_PHONE_TEL}
-              className={ctaButton({ variant: "outlineLight", size: "lg" })}
-            >
-              <Phone className="size-4" />
-              Call {BUSINESS_PHONE}
-            </a>
-          </div>
+          <CtaPair service={service} />
         </div>
       </section>
 
@@ -79,10 +98,20 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               ))}
             </ul>
             <div className="mt-8">
-              <a href="/#quote" className={ctaButton({ variant: "solid", size: "md" })}>
-                Get a Quote
-                <ArrowRight className="size-4" />
-              </a>
+              {service.primaryCta === "call" ? (
+                <a
+                  href={BUSINESS_PHONE_TEL}
+                  className={ctaButton({ variant: "solid", size: "md" })}
+                >
+                  <Phone className="size-4" />
+                  Call {BUSINESS_PHONE}
+                </a>
+              ) : (
+                <a href="/#quote" className={ctaButton({ variant: "solid", size: "md" })}>
+                  {service.ctaLabel}
+                  <ArrowRight className="size-4" />
+                </a>
+              )}
             </div>
           </div>
           {(() => {
@@ -101,8 +130,48 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         </div>
       </section>
 
-      {/* ── Benefits ─────────────────────────────────────────────────── */}
+      {/* ── Service-specific detail ──────────────────────────────────── */}
       <section className="section-pad bg-secondary">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionHeading
+            eyebrow={service.detail.eyebrow}
+            title={service.detail.title}
+            description={service.detail.intro}
+          />
+          <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {service.detail.items.map((item) => (
+              <li
+                key={item.title}
+                className="rounded-2xl border border-border bg-card p-6 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]"
+              >
+                <h3 className="font-display text-lg font-extrabold tracking-tight text-primary">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ul>
+          {service.alsoSee.length > 0 && (
+            <p className="mt-8 text-center text-sm text-muted-foreground">
+              Also see our{" "}
+              {service.alsoSee.map((l, i) => (
+                <span key={l.href}>
+                  {i > 0 && " and "}
+                  <a href={l.href} className="font-bold text-link underline underline-offset-4">
+                    {l.label}
+                  </a>
+                </span>
+              ))}
+              .
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* ── Benefits ─────────────────────────────────────────────────── */}
+      <section className="section-pad bg-background">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="Why It Works"
@@ -131,7 +200,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
       </section>
 
       {/* ── Process ──────────────────────────────────────────────────── */}
-      <section className="section-pad bg-background">
+      <section className="section-pad bg-secondary">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="How It Works"
@@ -166,7 +235,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
       </section>
 
       {/* ── Related services (internal links) ────────────────────────── */}
-      <section className="section-pad bg-secondary">
+      <section className="section-pad bg-background">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="More Services"
@@ -215,7 +284,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────────────────── */}
-      <section className="section-pad bg-background">
+      <section className="section-pad bg-secondary">
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="Questions & Answers"
@@ -232,7 +301,10 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                 <AccordionTrigger className="py-5 text-left font-display text-base font-extrabold tracking-tight text-primary hover:no-underline">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
+                <AccordionContent
+                  forceMount
+                  className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground"
+                >
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>
@@ -255,25 +327,12 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         </div>
         <div className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24 lg:py-28">
           <h2 className="font-display text-balance text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Ready to Take Back Your Yard?
+            {COPY.finalCta.title}
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/85">
-            Leave the dirty work to Paws &amp; Pickup. Contact us today to find the right pet waste
-            removal service for your home.
+            {COPY.finalCta.body}
           </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="/#quote" className={ctaButton({ variant: "lime", size: "lg" })}>
-              Get a Quote
-              <ArrowRight className="size-4" />
-            </a>
-            <a
-              href={BUSINESS_PHONE_TEL}
-              className={ctaButton({ variant: "outlineLight", size: "lg" })}
-            >
-              <Phone className="size-4" />
-              Call {BUSINESS_PHONE}
-            </a>
-          </div>
+          <CtaPair service={service} />
         </div>
       </section>
     </>

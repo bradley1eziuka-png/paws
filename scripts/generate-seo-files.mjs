@@ -17,6 +17,23 @@ const siteUrl = (config.seo?.siteUrl ?? "").trim().replace(/\/+$/, "");
 const robotsPath = join(root, "public/robots.txt");
 const sitemapPath = join(root, "public/sitemap.xml");
 
+// Vercel preview deployments must never compete with the production domain.
+// VERCEL_ENV is "production" | "preview" | "development" on Vercel builds and
+// undefined locally (local builds get the production robots.txt).
+const isPreviewDeploy = process.env.VERCEL_ENV === "preview";
+
+if (isPreviewDeploy) {
+  writeFileSync(
+    robotsPath,
+    "# Vercel preview deployment: not indexable. The production site is " +
+      (siteUrl || "unset") +
+      "\nUser-agent: *\nDisallow: /\n",
+  );
+  if (existsSync(sitemapPath)) rmSync(sitemapPath);
+  console.log("[seo] VERCEL_ENV=preview — robots.txt set to Disallow: /, no sitemap.xml.");
+  process.exit(0);
+}
+
 if (!siteUrl) {
   writeFileSync(
     robotsPath,
@@ -46,7 +63,7 @@ const paths = [
 ];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((p) => `  <url><loc>${siteUrl}${p === "/" ? "" : p}</loc></url>`).join("\n")}
+${paths.map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`).join("\n")}
 </urlset>
 `;
 writeFileSync(sitemapPath, xml);

@@ -1,4 +1,4 @@
-# Preview build: no production domain is configured, so indexing is disabled.
-# To enable, set seo.siteUrl in src/config/site.config.json and rebuild.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://www.pawsandpickupmi.com/sitemap.xml

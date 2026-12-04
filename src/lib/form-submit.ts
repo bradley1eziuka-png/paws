@@ -37,7 +37,8 @@ export async function submitQuote(values: QuoteValues, honeypot: string): Promis
         _subject: FORM_SUBJECT,
         full_name: values.name.trim(),
         phone: values.phone.trim(),
-        email: values.email.trim(),
+        // Email is optional; omit the key entirely when blank.
+        ...(values.email.trim() && { email: values.email.trim() }),
         city_or_zip: values.location.trim(),
         number_of_dogs: values.dogs,
         desired_service: values.service,

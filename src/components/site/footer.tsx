@@ -19,7 +19,7 @@ const EXPLORE_LINKS = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Service Areas", href: "/service-areas" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Get a Quote", href: "/#quote" },
+  { label: "Get My Quote", href: "/#quote" },
 ];
 
 const SOCIAL_LABELS: Record<string, string> = {

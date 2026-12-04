@@ -8,15 +8,16 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { ctaButton } from "@/components/site/buttons";
 import { SERVICE_LIST } from "@/lib/services-data";
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/service-areas")({
   head: () =>
     pageHead({
-      title: "Service Areas: Macomb County, MI Pet Waste Removal | Paws & Pickup",
+      title: "Pet Waste Removal in Macomb County, MI | Paws & Pickup",
       description:
-        "Paws & Pickup provides dog poop removal in Clinton Township, Roseville, Fraser, Warren, Sterling Heights, Eastpointe, Grosse Pointe, St. Clair Shores, Mount Clemens, Harper Woods and Utica.",
+        "Dog poop removal in Clinton Township, Warren, Sterling Heights, Roseville, Fraser, Utica and nearby Macomb County and Wayne County communities. Request a quote.",
       path: "/service-areas",
+      jsonLd: [breadcrumbJsonLd([{ name: "Service Areas", path: "/service-areas" }])],
     }),
   component: ServiceAreasPage,
 });
@@ -30,12 +31,12 @@ function ServiceAreasPage() {
             as="h1"
             light
             eyebrow="Where We Work"
-            title="Pet Waste Removal Service Areas"
-            description="Paws & Pickup is based in Clinton Township and serves Macomb County and surrounding communities."
+            title="Dog Poop Removal Across Macomb County & Surrounding Areas"
+            description="Paws & Pickup is a locally owned pooper scooper service based in Clinton Township. We provide recurring dog poop pickup and one-time yard cleanups for homeowners across Macomb County and nearby communities."
           />
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/#quote" className={ctaButton({ variant: "lime", size: "lg" })}>
-              Get a Quote
+              Get My Quote
               <ArrowRight className="size-4" />
             </a>
             <a
@@ -52,10 +53,35 @@ function ServiceAreasPage() {
       <ServiceAreas />
 
       <section className="section-pad bg-background">
+        <div className="mx-auto max-w-3xl px-6">
+          <SectionHeading
+            eyebrow="Coverage"
+            title="What's Available Across Our Service Area"
+            description="The same services are offered throughout the communities listed above."
+          />
+          <div className="mt-8 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p>
+              Recurring service is available weekly, twice-weekly, biweekly or monthly, and one-time
+              cleanups are available if you only need a single visit. Households with several dogs
+              and larger properties are welcome too.
+            </p>
+            <p>
+              Same-day cleanup is subject to scheduling availability throughout the service area.
+              Call {BUSINESS_PHONE} to check what's possible before counting on it.
+            </p>
+            <p>
+              Not sure whether your address is covered, or live in a neighboring community that
+              isn't listed? Call or send a quote request and we'll let you know.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad bg-secondary">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <SectionHeading
             eyebrow="Our Services"
-            title="Every Service Is Available Across Our Service Area"
+            title="Explore Our Pet Waste Removal Services"
             description="Choose recurring pickup, a one-time cleanup or something in between."
           />
           <ul className="mt-10 grid gap-3 text-left sm:grid-cols-2">

@@ -140,7 +140,7 @@ export function Header() {
             {BUSINESS_PHONE}
           </a>
           <a href="/#quote" className={ctaButton({ variant: "lime", size: "sm" })}>
-            Get a Quote
+            Get My Quote
           </a>
         </div>
 
@@ -248,7 +248,7 @@ export function Header() {
                 onClick={() => setOpen(false)}
                 className={cn(ctaButton({ variant: "lime", size: "md" }), "mt-3 w-full")}
               >
-                Get a Quote
+                Get My Quote
               </a>
             </div>
           </div>

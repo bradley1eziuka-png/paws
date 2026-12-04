@@ -9,7 +9,7 @@ import { ctaButton } from "./buttons";
 // "About" section (kept as trust.tsx so the template's structure is intact).
 export function Trust() {
   return (
-    <section id="about" className="section-pad scroll-mt-24 bg-secondary">
+    <section id="about" className="section-pad scroll-mt-24 bg-background">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
         <div className="relative">
           <div className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(16,57,31,0.45)]">
@@ -39,7 +39,7 @@ export function Trust() {
           </div>
           <div className="mt-8">
             <a href="/#quote" className={ctaButton({ variant: "solid", size: "md" })}>
-              Get a Quote
+              Get My Quote
               <ArrowRight className="size-4" />
             </a>
           </div>

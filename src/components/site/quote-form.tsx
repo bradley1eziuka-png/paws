@@ -37,7 +37,9 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
     if (values.name.trim().length < 2) next.name = "Please enter your full name.";
     if (values.phone.replace(/\D/g, "").length < 10)
       next.phone = "Please enter a valid 10-digit phone number.";
-    if (!EMAIL_RE.test(values.email.trim())) next.email = "Please enter a valid email address.";
+    // Email is optional; if provided it must look valid.
+    if (values.email.trim() && !EMAIL_RE.test(values.email.trim()))
+      next.email = "Please enter a valid email address, or leave it blank.";
     if (values.location.trim().length < 3) next.location = "Please enter your city or ZIP code.";
     if (!values.dogs) next.dogs = "Please select the number of dogs.";
     if (!values.service) next.service = "Please select a service.";
@@ -184,7 +186,7 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
             </div>
             <div>
               <label htmlFor="q-email" className={labelCls}>
-                Email Address <span aria-hidden>*</span>
+                Email Address <span className="font-medium text-muted-foreground">(optional)</span>
               </label>
               <input
                 id="q-email"

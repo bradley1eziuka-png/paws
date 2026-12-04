@@ -12,8 +12,8 @@ export function Services() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="What We Do"
-          title="Pet Waste Removal That Fits Your Schedule"
-          description="From weekly visits to a one-time yard cleanup, choose the service that fits your household."
+          title="Professional Pooper Scooper Services for Every Household"
+          description="Whether you need weekly dog poop pickup or a one-time cleanup after months of buildup, Paws & Pickup makes it easier to enjoy your outdoor space. Choose a pet waste removal schedule that works for your household."
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-6 lg:gap-8">
@@ -36,8 +36,15 @@ export function Services() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-7">
+                {service.key === "recurring" && (
+                  <p className="mb-3 inline-flex w-fit rounded-full bg-accent px-3 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.14em] text-primary">
+                    Recurring Service
+                  </p>
+                )}
                 <h3 className="font-display text-xl font-extrabold tracking-tight text-primary">
-                  {service.title}
+                  <a href={service.path} className="hover:text-link">
+                    {service.title}
+                  </a>
                 </h3>
                 <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted-foreground">
                   {service.shortDescription}

@@ -3,20 +3,20 @@ import { SectionHeading } from "./section-heading";
 const STEPS = [
   {
     number: "1",
-    title: "Request a Quote",
-    description: "Tell us about your property, your dogs and how often you need service.",
+    title: "Tell Us About Your Yard",
+    description: "Share your location, number of dogs and the type of cleanup you need.",
   },
   {
     number: "2",
-    title: "Choose Your Schedule",
+    title: "Find the Right Pickup Schedule",
     description:
-      "Select a one-time cleanup or a recurring pickup schedule that works for your household.",
+      "We'll discuss your needs and help you choose a one-time cleanup or recurring pickup schedule.",
   },
   {
     number: "3",
-    title: "Enjoy a Cleaner Yard",
+    title: "Enjoy Your Outdoor Space Again",
     description:
-      "Let Paws & Pickup handle the dirty work so you can spend more time enjoying your outdoor space.",
+      "Leave the dog waste cleanup to Paws & Pickup and spend more time enjoying your yard.",
   },
 ];
 
@@ -26,8 +26,8 @@ export function Process() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="How It Works"
-          title="Three Simple Steps to a Cleaner Yard"
-          description="From first message to a yard you can enjoy."
+          title="Getting Started With Dog Waste Removal Is Easy"
+          description="Three simple steps from your first message to a cleaner yard."
         />
 
         <div className="relative mt-16">
