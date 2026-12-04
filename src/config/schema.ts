@@ -139,12 +139,8 @@ export const siteConfigSchema = z.object({
 
   form: z
     .object({
-      // demo = not connected (never transmits data, never reports success).
-      // See README → Quote form.
-      provider: z.enum(["demo", "formspree", "ghl-webhook"]).default("demo"),
+      // Formspree form ID (the part after /f/ in https://formspree.io/f/<id>).
       formspreeId: optionalText,
-      webhookUrl: optionalText,
-      showDemoNotice: z.boolean().default(true),
     })
     .default({}),
 });

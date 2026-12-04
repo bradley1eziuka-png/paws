@@ -26,11 +26,11 @@ npm run check        # pre-launch checklist + leftover-content scan
 
 ## Quote form
 
-`form.provider` is `"demo"`: **nothing is transmitted and success is never shown** — visitors are told
-the form isn't live and are given the phone number and email. To go live, create a form endpoint owned by
-Paws & Pickup, then in `site.config.json` set either
-`"provider": "formspree", "formspreeId": "<id>"` or `"provider": "ghl-webhook", "webhookUrl": "https://…"`,
-and set `"showDemoNotice": false`.
+The quote form POSTs (JSON, no redirect) to Formspree using `form.formspreeId` in
+`src/config/site.config.json`. Success is shown only when Formspree answers 2xx; on failure the visitor's
+entries are kept and a call-us message is shown. Submissions include the subject
+"New Website Inquiry — Paws & Pickup" and `page_url` (the page that produced the lead). A hidden honeypot
+field (`_gotcha`) blocks simple bots.
 
 ## Launch checklist
 
@@ -38,7 +38,7 @@ and set `"showDemoNotice": false`.
    `site.config.json`. This **enables indexing**: `npm run build` then writes an open `robots.txt`, a
    `sitemap.xml`, canonical tags, `og:url` and absolute URLs in structured data, and removes the
    `noindex` meta tag. While `siteUrl` is empty the site is `noindex` and `robots.txt` says `Disallow: /`.
-2. Connect the quote form (above).
+2. Confirm the quote form delivers (above).
 3. Confirm the phone number is the public business number.
 4. Add real social URLs to `business.social` (blank entries are hidden). Only full `https://` URLs.
 5. Decide whether to show the street address publicly (`business.showAddress`). Default: hidden.

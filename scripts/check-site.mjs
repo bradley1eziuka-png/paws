@@ -10,16 +10,8 @@ const cfg = JSON.parse(readFileSync(join(root, "src/config/site.config.json"), "
 const problems = [];
 const notes = [];
 
-if (cfg.form.provider === "demo")
-  notes.push(
-    "form.provider is 'demo' — quote requests are NOT delivered. Connect an endpoint before launch.",
-  );
-if (cfg.form.provider === "formspree" && !cfg.form.formspreeId)
-  problems.push("form.provider is formspree but formspreeId is empty");
-if (cfg.form.provider === "ghl-webhook" && !cfg.form.webhookUrl)
-  problems.push("form.provider is ghl-webhook but webhookUrl is empty");
-if (cfg.form.provider !== "demo" && cfg.form.showDemoNotice)
-  notes.push("form.showDemoNotice should be false once the form is live");
+if (!/^[A-Za-z0-9_-]+$/.test(cfg.form.formspreeId || ""))
+  problems.push("form.formspreeId is missing or invalid — quote requests would not be delivered");
 if (!cfg.seo.siteUrl)
   notes.push(
     "seo.siteUrl is empty — site is noindex, no canonicals/sitemap (set after buying the domain)",

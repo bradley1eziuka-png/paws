@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Info, Phone } from "lucide-react";
+import { CheckCircle2, Phone } from "lucide-react";
 
-import { FORM_IS_DEMO, submitQuote, type QuoteValues } from "@/lib/form-submit";
-import { siteConfig } from "@/config";
-import { BUSINESS_EMAIL, BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
+import { submitQuote, type QuoteValues } from "@/lib/form-submit";
+import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { DOG_COUNT_OPTIONS, SERVICE_FORM_OPTIONS } from "@/lib/services-data";
 import { ctaButton } from "./buttons";
 
@@ -20,15 +19,12 @@ const EMPTY: Values = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Quote request form card. Delivery is handled by src/lib/form-submit.ts.
-// While no endpoint is configured ("demo"), NOTHING is transmitted and the
-// success state is never shown — visitors are pointed to phone/email instead.
+// Quote request form card. Delivery (Formspree) is handled by src/lib/form-submit.ts.
+// The success state is shown only after Formspree confirms the submission.
 export function QuoteFormCard({ id, className }: { id?: string; className?: string }) {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "demo" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [honeypot, setHoneypot] = useState("");
 
   function update<K extends keyof Values>(key: K, value: string) {
@@ -57,8 +53,6 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
     if (result.status === "success") {
       setStatus("success");
       setValues(EMPTY);
-    } else if (result.status === "demo") {
-      setStatus("demo");
     } else {
       setStatus("error");
     }
@@ -101,44 +95,7 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
         </p>
       </div>
 
-      {status === "demo" ? (
-        <div
-          role="status"
-          className="flex flex-col items-center rounded-2xl border border-border bg-secondary px-6 py-10 text-center"
-        >
-          <span className="flex size-16 items-center justify-center rounded-full bg-accent/30 text-primary">
-            <Info className="size-8" />
-          </span>
-          <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-primary">
-            Online Requests Aren't Live Yet
-          </h3>
-          <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
-            This preview form isn't connected yet, so your request was <strong>not sent</strong>. To
-            request a quote right now, please call or email us:
-          </p>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <a href={BUSINESS_PHONE_TEL} className={ctaButton({ variant: "solid", size: "md" })}>
-              <Phone className="size-4" />
-              {BUSINESS_PHONE}
-            </a>
-            {BUSINESS_EMAIL && (
-              <a
-                href={`mailto:${BUSINESS_EMAIL}`}
-                className="inline-flex h-12 items-center justify-center rounded-full border border-input px-6 text-[0.95rem] font-bold text-primary hover:bg-white"
-              >
-                Email Us
-              </a>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={() => setStatus("idle")}
-            className="mt-6 text-sm font-bold text-link hover:underline"
-          >
-            Back to the form
-          </button>
-        </div>
-      ) : status === "success" ? (
+      {status === "success" ? (
         <div
           role="status"
           className="flex flex-col items-center rounded-2xl border border-border bg-secondary px-6 py-10 text-center"
@@ -150,7 +107,8 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
             Thank You — We'll Be in Touch
           </h3>
           <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
-            Your quote request has been received. We'll reach out to learn more about your yard.
+            Thank you for reaching out to Paws &amp; Pickup! We've received your request and will be
+            in touch soon to discuss your pet waste removal needs.
           </p>
           <p className="mt-6 text-sm text-muted-foreground">
             Need to reach us sooner?{" "}
@@ -167,14 +125,19 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
           </button>
         </div>
       ) : (
-        <form onSubmit={onSubmit} noValidate className="relative space-y-4">
+        <form
+          onSubmit={onSubmit}
+          noValidate
+          aria-busy={status === "submitting"}
+          className="relative space-y-4"
+        >
           {/* Honeypot: hidden from people, tempting to bots. */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
             <label htmlFor="q-website">Leave this field empty</label>
             <input
               id="q-website"
               type="text"
-              name="website"
+              name="_gotcha"
               tabIndex={-1}
               autoComplete="off"
               value={honeypot}
@@ -188,6 +151,7 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
             </label>
             <input
               id="q-name"
+              name="full_name"
               type="text"
               autoComplete="name"
               value={values.name}
@@ -206,6 +170,7 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
               </label>
               <input
                 id="q-phone"
+                name="phone"
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
@@ -223,6 +188,7 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
               </label>
               <input
                 id="q-email"
+                name="email"
                 type="email"
                 inputMode="email"
                 autoComplete="email"
@@ -243,6 +209,7 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
               </label>
               <input
                 id="q-location"
+                name="city_or_zip"
                 type="text"
                 autoComplete="postal-code"
                 value={values.location}
@@ -259,6 +226,7 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
               </label>
               <select
                 id="q-dogs"
+                name="number_of_dogs"
                 value={values.dogs}
                 onChange={(e) => update("dogs", e.target.value)}
                 className={`${fieldBase} ${errors.dogs ? fieldErr : fieldOk} cursor-pointer`}
@@ -283,6 +251,7 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
             </label>
             <select
               id="q-service"
+              name="desired_service"
               value={values.service}
               onChange={(e) => update("service", e.target.value)}
               className={`${fieldBase} ${errors.service ? fieldErr : fieldOk} cursor-pointer`}
@@ -307,6 +276,7 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
             </label>
             <textarea
               id="q-details"
+              name="additional_details"
               rows={4}
               value={values.details}
               onChange={(e) => update("details", e.target.value)}
@@ -325,17 +295,12 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
 
           {status === "error" && (
             <p role="alert" className="text-center text-sm font-semibold text-destructive">
-              We couldn't send your request. Please try again or call us at{" "}
+              We couldn't send your request, but your information is still here. Please try again,
+              or call us at{" "}
               <a href={BUSINESS_PHONE_TEL} className="underline">
                 {BUSINESS_PHONE}
               </a>
               .
-            </p>
-          )}
-
-          {FORM_IS_DEMO && siteConfig.form.showDemoNotice && (
-            <p className="text-center text-[0.7rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-              Preview — form not connected yet
             </p>
           )}
         </form>

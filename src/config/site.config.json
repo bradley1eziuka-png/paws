@@ -61,9 +61,6 @@
     "locale": "en_US"
   },
   "form": {
-    "provider": "demo",
-    "formspreeId": "",
-    "webhookUrl": "",
-    "showDemoNotice": true
+    "formspreeId": "xwlbeyzr"
   }
 }

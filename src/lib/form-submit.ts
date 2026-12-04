@@ -1,18 +1,10 @@
 // ───────────────────────────────────────────────────────────────────────────
-// Quote form delivery. Provider is chosen in site.config.json → form.
-//
-//   demo         DEFAULT. Not connected: nothing is transmitted anywhere and
-//                the form NEVER reports success.
-//   formspree    POST to https://formspree.io/f/<formspreeId>
-//   ghl-webhook  POST JSON to a GoHighLevel workflow "Inbound Webhook" URL
-//
-// Before launch: create a form endpoint owned by Paws & Pickup, set
-// form.provider + the matching id/url in site.config.json. Success is reported
-// only when the receiving service answers 2xx. No secrets live here — a
-// Formspree ID or inbound-webhook URL is a public endpoint by design.
+// Quote form delivery: POSTs to the Paws & Pickup Formspree endpoint
+// (site.config.json → form.formspreeId). A Formspree ID is a public endpoint by
+// design, so no secrets live here. Success is reported ONLY when Formspree
+// answers 2xx — never simulated.
 // ───────────────────────────────────────────────────────────────────────────
 import { siteConfig } from "@/config";
-import { BUSINESS_NAME } from "./site-config";
 
 export type QuoteValues = {
   name: string;
@@ -24,67 +16,37 @@ export type QuoteValues = {
   details: string;
 };
 
-export type SubmitResult =
-  { status: "success" } | { status: "demo" } | { status: "error"; message: string };
+export type SubmitResult = { status: "success" } | { status: "error" };
 
-const { provider, formspreeId, webhookUrl } = siteConfig.form;
+const { formspreeId } = siteConfig.form;
+const FORMSPREE_URL = /^[A-Za-z0-9_-]+$/.test(formspreeId)
+  ? `https://formspree.io/f/${formspreeId}`
+  : "";
 
-function providerConfigured() {
-  if (provider === "formspree") return /^[A-Za-z0-9_-]+$/.test(formspreeId);
-  if (provider === "ghl-webhook") return /^https:\/\//i.test(webhookUrl);
-  return false;
-}
-
-export const FORM_IS_LIVE = providerConfigured();
-export const FORM_IS_DEMO = !FORM_IS_LIVE;
-
-const GENERIC_ERROR = "We couldn't send your request.";
+export const FORM_SUBJECT = "New Website Inquiry — Paws & Pickup";
 
 export async function submitQuote(values: QuoteValues, honeypot: string): Promise<SubmitResult> {
-  if (honeypot) return { status: "error", message: GENERIC_ERROR }; // bot filled the hidden field
-  if (FORM_IS_DEMO) return { status: "demo" }; // never transmit while unconnected
-
-  const common = {
-    name: values.name.trim(),
-    phone: values.phone.trim(),
-    email: values.email.trim(),
-    location: values.location.trim(),
-    dogs: values.dogs,
-    service: values.service,
-    message: values.details.trim(),
-    business: BUSINESS_NAME,
-    page: typeof window !== "undefined" ? window.location.href : "",
-  };
+  if (honeypot) return { status: "error" }; // bot filled the hidden field
+  if (!FORMSPREE_URL) return { status: "error" };
 
   try {
-    let res: Response;
-    if (provider === "formspree") {
-      res = await fetch(`https://formspree.io/f/${formspreeId}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...common, _subject: `New quote request — ${BUSINESS_NAME}` }),
-      });
-    } else {
-      res = await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          first_name: common.name,
-          phone: common.phone,
-          email: common.email,
-          city_or_zip: common.location,
-          number_of_dogs: common.dogs,
-          service_needed: common.service,
-          message: common.message,
-          source: "website-quote-form",
-          business: common.business,
-          page: common.page,
-        }),
-      });
-    }
-    if (res.ok) return { status: "success" };
-    return { status: "error", message: GENERIC_ERROR };
+    const res = await fetch(FORMSPREE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: FORM_SUBJECT,
+        full_name: values.name.trim(),
+        phone: values.phone.trim(),
+        email: values.email.trim(),
+        city_or_zip: values.location.trim(),
+        number_of_dogs: values.dogs,
+        desired_service: values.service,
+        additional_details: values.details.trim(),
+        page_url: typeof window !== "undefined" ? window.location.href : "",
+      }),
+    });
+    return res.ok ? { status: "success" } : { status: "error" };
   } catch {
-    return { status: "error", message: GENERIC_ERROR };
+    return { status: "error" };
   }
 }
