@@ -36,10 +36,10 @@ export const DEFAULT_CONTENT = {
   hero: {
     eyebrow: "Your Local Macomb County Pooper Scooper Service",
     headline: "Dog Poop Removal in Clinton Township & Macomb County, MI",
-    // The seasonal sentence ("Now accepting advance bookings…") is appended in
+    // The seasonal sentence ("…get ahead of the March 2027 season.") is appended in
     // site-config.ts from the season settings.
     subheadline:
-      "Enjoy a cleaner yard without the dirty work. Paws & Pickup provides affordable weekly dog poop pickup, flexible recurring service and one-time yard cleanups throughout Macomb County.",
+      "Enjoy a cleaner yard without the dirty work. Paws & Pickup provides professional weekly and biweekly dog poop scooping, one-time yard cleanups and spring pet waste removal throughout Macomb County.",
   },
   about: {
     eyebrow: "About Paws & Pickup",

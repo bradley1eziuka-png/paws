@@ -55,5 +55,14 @@ export const SEASON = {
       : `Closed for winter. Regular service resumes in ${monthOrSpring}.`
     : "",
   /** Appended to the homepage hero description. */
+  heroLead: advanceBooking
+    ? ` Request your free estimate today and get ahead of the ${reopening} season.`
+    : " Request your free estimate today.",
+  /** Hero "At a Glance" seasonal line (offseason only). */
+  glanceTitle: `Spring Service Begins in ${monthOrSpring}`,
+  glanceNote: advanceBooking
+    ? `Regular service is paused for winter. Advance booking requests are welcome for ${reopening}.`
+    : `Regular service is paused for winter and resumes in ${monthOrSpring}.`,
+  /** Appended to the final CTA body. */
   heroSuffix: advanceBooking ? ` Advance booking requests are open for ${monthOrSpring}.` : "",
 } as const;

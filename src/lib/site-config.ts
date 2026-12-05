@@ -47,7 +47,7 @@ export const COPY = {
     // subheadline in site.config.json is used exactly as written.
     return content.hero.subheadline
       ? hero
-      : { ...hero, subheadline: hero.subheadline + SEASON.heroSuffix };
+      : { ...hero, subheadline: hero.subheadline + SEASON.heroLead };
   })(),
   about: withDefaults(DEFAULT_CONTENT.about, content.about),
   faqs: content.faqs && content.faqs.length > 0 ? content.faqs : DEFAULT_CONTENT.faqs,

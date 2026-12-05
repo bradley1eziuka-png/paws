@@ -126,8 +126,8 @@ export function Hero() {
                 <span>
                   {SEASON.offseason ? (
                     <>
-                      <strong className="block text-primary">Closed for Winter</strong>
-                      {SEASON.availability}
+                      <strong className="block text-primary">{SEASON.glanceTitle}</strong>
+                      {SEASON.glanceNote}
                     </>
                   ) : (
                     hours && (
