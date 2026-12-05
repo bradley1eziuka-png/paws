@@ -1,53 +1,59 @@
-import { CalendarClock, Clock, Dog, Home, Repeat, Sun } from "lucide-react";
+import {
+  CalendarClock,
+  ClipboardCheck,
+  FileX2,
+  Home,
+  MessageSquareText,
+  Sparkles,
+} from "lucide-react";
 
 import { SectionHeading } from "./section-heading";
 
+// Owner-confirmed differentiators only. "Clean Equipment" says exactly what was
+// confirmed (equipment is cleaned between uses) and nothing more specific.
 const REASONS = [
   {
-    icon: Clock,
-    title: "Save Time on an Unpleasant Chore",
+    icon: FileX2,
+    title: "No Contracts",
     description:
-      "Picking up after your dog is nobody's favorite part of the week. Hand it off and spend that time on something you'd rather be doing.",
+      "Enjoy recurring dog poop pickup without being locked into a long-term agreement. Cancel anytime.",
   },
   {
-    icon: Sun,
-    title: "Enjoy Your Backyard Again",
+    icon: ClipboardCheck,
+    title: "Free Estimates",
+    description: "Receive a personalized estimate based on your household and yard cleanup needs.",
+  },
+  {
+    icon: Sparkles,
+    title: "Clean Equipment",
+    description: "Equipment is cleaned between uses.",
+  },
+  {
+    icon: MessageSquareText,
+    title: "Stay Informed",
     description:
-      "Step outside, let the kids and dogs play and relax without constantly checking where you step.",
+      "Receive a text when Paws & Pickup arrives and another when your cleanup is complete.",
   },
   {
     icon: CalendarClock,
-    title: "Flexible Pickup Frequencies",
+    title: "Flexible Service",
     description:
-      "Weekly, twice-weekly, biweekly or monthly visits, so the schedule matches your yard instead of the other way around.",
-  },
-  {
-    icon: Dog,
-    title: "Help for Multi-Dog Households",
-    description:
-      "More dogs means more to keep up with. We'll help you choose a schedule that fits a busier yard.",
-  },
-  {
-    icon: Repeat,
-    title: "Catch-Up Cleanups",
-    description:
-      "If waste has piled up, whether after a long winter or a busy few months, a one-time cleanup gets you back on track.",
+      "Choose from weekly, twice-weekly, biweekly, monthly and one-time cleanup options.",
   },
   {
     icon: Home,
-    title: "Work With a Local Business",
-    description:
-      "Paws & Pickup is owned by Denzel Banks and based in Clinton Township. When you call, you're talking to a local business.",
+    title: "Local, Personal Service",
+    description: "Work with a locally owned business based in Clinton Township.",
   },
 ];
 
 export function WhyChooseUs() {
   return (
-    <section id="why-choose-us" className="section-pad scroll-mt-24 bg-secondary">
+    <section id="why-choose-us" className="section-pad scroll-mt-24 bg-background">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Why Choose Us"
-          title="A Cleaner Backyard Without Another Chore"
+          title="More Than a Cleaner Yard"
           description="Pet waste removal built around the way you and your dogs actually live."
         />
 

@@ -23,9 +23,16 @@ for (const [k, v] of Object.entries(cfg.business.social))
 // Text that must never appear in the shipped source.
 const FORBIDDEN = [
   /paint/i,
-  /\bfree estimate/i,
   /satisfaction guarantee|money.back/i,
   /\bBBB\b/,
+  // Claims the owner has NOT confirmed (insurance, sanitation, old pricing…).
+  /\b(?:fully |licensed,? )?(?:insured|bonded)\b/i,
+  /\bsteriliz|\bsanitiz|\bdisinfect/i,
+  /\$89\b/,
+  /\bno (?:additional|hidden|extra) fees\b/i,
+  /\byear-round\b/i,
+  /\bfive.star|\b5.star/i,
+  /\bguaranteed (?:results|ranking)/i,
   /formspree\.io\/f\/[A-Za-z0-9]+/,
   /leadconnectorhq\.com/i,
 ];

@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { SiteLayout } from "@/components/site/site-layout";
 import { Hero } from "@/components/site/hero";
-import { RecurringSection } from "@/components/site/recurring-section";
+import { PricingSection } from "@/components/site/pricing-section";
+import { PromoSection } from "@/components/site/promo-section";
 import { Services } from "@/components/site/services";
 import { WhyChooseUs } from "@/components/site/why-choose-us";
 import { Process } from "@/components/site/process";
@@ -34,12 +35,13 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <SiteLayout>
+    <SiteLayout formOnPage>
       <Hero />
+      <PromoSection source="home-promo" />
       <Services />
-      <RecurringSection />
-      <Trust />
+      <PricingSection source="home-pricing" offerHref="#offer" />
       <WhyChooseUs />
+      <Trust />
       <Process />
       <ServiceAreas compact />
       <Faq />

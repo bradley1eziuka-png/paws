@@ -2,7 +2,9 @@ import { ArrowRight, Phone } from "lucide-react";
 
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY } from "@/lib/site-config";
 import { IMAGES } from "@/lib/site-images";
+import { SEASON } from "@/lib/season";
 import { ctaButton } from "./buttons";
+import { QuoteCta } from "./quote-cta";
 
 export function FinalCta() {
   return (
@@ -27,10 +29,10 @@ export function FinalCta() {
         </p>
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="/#quote" className={ctaButton({ variant: "lime", size: "lg" })}>
-            Get My Quote
+          <QuoteCta source="final-cta" variant="lime" size="lg">
+            {SEASON.ctaLabel}
             <ArrowRight className="size-4" />
-          </a>
+          </QuoteCta>
           <a
             href={BUSINESS_PHONE_TEL}
             className={ctaButton({ variant: "outlineLight", size: "lg" })}

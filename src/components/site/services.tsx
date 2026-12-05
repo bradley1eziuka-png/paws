@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 
-import { SERVICE_LIST } from "@/lib/services-data";
+import { SERVICE_LIST, SPRING_PATH } from "@/lib/services-data";
 import { SectionHeading } from "./section-heading";
 
 // Homepage services overview — the five service categories, each linking to
@@ -13,7 +13,7 @@ export function Services() {
         <SectionHeading
           eyebrow="What We Do"
           title="Professional Pooper Scooper Services for Every Household"
-          description="Whether you need weekly dog poop pickup or a one-time cleanup after months of buildup, Paws & Pickup makes it easier to enjoy your outdoor space. Choose a pet waste removal schedule that works for your household."
+          description="Whether you need weekly dog poop pickup or a one-time cleanup after months of buildup, Paws & Pickup makes it easier to enjoy your outdoor space. Free estimates and no contracts."
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-6 lg:gap-8">
@@ -61,6 +61,14 @@ export function Services() {
             </article>
           ))}
         </div>
+
+        <p className="mt-10 text-center text-base text-muted-foreground">
+          Dealing with a winter's worth of buildup? See our{" "}
+          <a href={SPRING_PATH} className="font-bold text-link underline underline-offset-4">
+            spring dog poop cleanup
+          </a>{" "}
+          service for after-winter yard cleanups.
+        </p>
       </div>
     </section>
   );

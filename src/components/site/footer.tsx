@@ -10,16 +10,18 @@ import {
   COPY,
   LOCATION_LABEL,
 } from "@/lib/site-config";
-import { SERVICE_LIST } from "@/lib/services-data";
+import { SERVICE_LIST, SPRING_PATH } from "@/lib/services-data";
+import { CITY_PAGES } from "@/lib/cities";
+import { SEASON } from "@/lib/season";
+import { useQuoteTarget } from "./quote-cta";
 import { Logo } from "./logo";
 
 const EXPLORE_LINKS = [
   { label: "Home", href: "/#top" },
   { label: "About Us", href: "/#about" },
+  { label: "Pricing", href: "/#pricing" },
   { label: "How It Works", href: "/#how-it-works" },
-  { label: "Service Areas", href: "/service-areas" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Get My Quote", href: "/#quote" },
 ];
 
 const SOCIAL_LABELS: Record<string, string> = {
@@ -64,7 +66,14 @@ function ContactDetails() {
         <li key={row.days} className="flex items-start gap-2.5">
           <Clock className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
           <span>
+            {SEASON.offseason ? "Service season: " : ""}
             {row.days}: {row.hours}
+            {SEASON.availability && (
+              <span className="mt-1 block font-bold text-white">
+                {SEASON.offseason ? "Closed for winter. " : ""}
+                {SEASON.availability}
+              </span>
+            )}
           </span>
         </li>
       ))}
@@ -89,11 +98,12 @@ function ContactDetails() {
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const quoteTarget = useQuoteTarget();
 
   return (
     <footer className="bg-primary text-white">
       <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="inline-block rounded-2xl bg-secondary p-2.5 shadow-md">
               <Logo className="h-20" />
@@ -126,6 +136,14 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={quoteTarget}
+                  className="text-sm text-white/85 transition-colors hover:text-accent"
+                >
+                  Get My Free Estimate
+                </a>
+              </li>
             </ul>
           </nav>
 
@@ -144,6 +162,40 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={SPRING_PATH}
+                  className="text-sm text-white/85 transition-colors hover:text-accent"
+                >
+                  Spring Dog Poop Cleanup
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Service areas">
+            <h2 className="font-display text-sm font-extrabold uppercase tracking-[0.18em] text-white/60">
+              Service Areas
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {CITY_PAGES.map((city) => (
+                <li key={city.slug}>
+                  <a
+                    href={city.path}
+                    className="text-sm text-white/85 transition-colors hover:text-accent"
+                  >
+                    {city.name}, MI
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="/service-areas"
+                  className="text-sm font-bold text-white transition-colors hover:text-accent"
+                >
+                  All Service Areas
+                </a>
+              </li>
             </ul>
           </nav>
         </div>

@@ -1,10 +1,12 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Phone } from "lucide-react";
 
 import { submitQuote, type QuoteValues } from "@/lib/form-submit";
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
-import { DOG_COUNT_OPTIONS, SERVICE_FORM_OPTIONS } from "@/lib/services-data";
+import { SEASON } from "@/lib/season";
+import { DOG_COUNT_OPTIONS, SERVICE_FORM_OPTIONS, SERVICE_PARAMS } from "@/lib/services-data";
 import { ctaButton } from "./buttons";
+import { PRESELECT_EVENT } from "./quote-cta";
 
 type Values = QuoteValues;
 const EMPTY: Values = {
@@ -15,7 +17,22 @@ const EMPTY: Values = {
   dogs: "",
   service: "",
   details: "",
+  winterWaste: "",
 };
+
+const WINTER_WASTE_OPTIONS = ["Yes", "No", "Not sure"] as const;
+const isOption = (v: string) => (SERVICE_FORM_OPTIONS as readonly string[]).includes(v);
+
+// Seasonal wording. Never claims a booking is confirmed or promises a response time.
+const HEADING = SEASON.advanceBooking
+  ? "Get Your Free Estimate & Plan Spring Service"
+  : "Get Your Free Estimate";
+const SUBHEADING = SEASON.advanceBooking
+  ? `Advance booking requests are open for ${SEASON.reopeningMonth}. Tell us a little about your yard and we'll be in touch to discuss your cleanup needs.`
+  : "Tell us about your yard and your dogs and we'll follow up about the right service for your home.";
+const SUCCESS_TEXT = SEASON.advanceBooking
+  ? "Thanks for reaching out! We've received your request and will be in touch to discuss your free estimate and spring service."
+  : "Thank you for reaching out to Paws & Pickup! We've received your request and will be in touch soon to discuss your free estimate.";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -26,6 +43,24 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [honeypot, setHoneypot] = useState("");
+
+  // Pre-select the service from a CTA click (same page) or ?service= (arriving
+  // from another page). The visitor can still change it.
+  useEffect(() => {
+    const fromUrl =
+      SERVICE_PARAMS[new URLSearchParams(window.location.search).get("service") ?? ""];
+    if (fromUrl && isOption(fromUrl))
+      setValues((v) => (v.service ? v : { ...v, service: fromUrl }));
+    const onPreselect = (e: Event) => {
+      const value = (e as CustomEvent<string>).detail;
+      if (value && isOption(value)) {
+        setValues((v) => ({ ...v, service: value }));
+        setErrors(({ service: _drop, ...rest }) => rest);
+      }
+    };
+    window.addEventListener(PRESELECT_EVENT, onPreselect);
+    return () => window.removeEventListener(PRESELECT_EVENT, onPreselect);
+  }, []);
 
   function update<K extends keyof Values>(key: K, value: string) {
     setValues((v) => ({ ...v, [key]: value }));
@@ -89,12 +124,9 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
     >
       <div className="mb-6">
         <h2 className="font-display text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">
-          Get Your Pet Waste Removal Quote
+          {HEADING}
         </h2>
-        <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
-          Tell us about your yard and your dogs and we'll follow up about the right service for your
-          home.
-        </p>
+        <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">{SUBHEADING}</p>
       </div>
 
       {status === "success" ? (
@@ -109,8 +141,7 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
             Thank You — We'll Be in Touch
           </h3>
           <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
-            Thank you for reaching out to Paws &amp; Pickup! We've received your request and will be
-            in touch soon to discuss your pet waste removal needs.
+            {SUCCESS_TEXT}
           </p>
           <p className="mt-6 text-sm text-muted-foreground">
             Need to reach us sooner?{" "}
@@ -271,6 +302,29 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
             {err("service")}
           </div>
 
+          {SEASON.offseason && (
+            <div>
+              <label htmlFor="q-winter" className={labelCls}>
+                Is there accumulated dog waste from the winter?{" "}
+                <span className="font-medium text-muted-foreground">(optional)</span>
+              </label>
+              <select
+                id="q-winter"
+                name="accumulated_winter_waste"
+                value={values.winterWaste}
+                onChange={(e) => update("winterWaste", e.target.value)}
+                className={`${fieldBase} ${fieldOk} cursor-pointer`}
+              >
+                <option value="">Select…</option>
+                {WINTER_WASTE_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
           <div>
             <label htmlFor="q-details" className={labelCls}>
               Additional Details{" "}
@@ -292,7 +346,7 @@ export function QuoteFormCard({ id, className }: { id?: string; className?: stri
             disabled={status === "submitting"}
             className={ctaButton({ variant: "solid", size: "lg" }) + " w-full"}
           >
-            {status === "submitting" ? "Sending…" : "Request My Quote"}
+            {status === "submitting" ? "Sending…" : "Request My Free Estimate"}
           </button>
 
           {status === "error" && (

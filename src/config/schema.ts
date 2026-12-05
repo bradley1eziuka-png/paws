@@ -137,6 +137,24 @@ export const siteConfigSchema = z.object({
     })
     .default({}),
 
+  // Seasonal operations. One place to switch offseason messaging (announcement
+  // bar, availability notices, same-day wording, form copy) on or off. It does
+  // NOT affect indexing, canonical URLs or which pages exist.
+  season: z
+    .object({
+      offseason: z.boolean().default(false),
+      // e.g. "March" and 2027. No specific day is assumed.
+      reopeningMonth: optionalText,
+      reopeningYear: z.number().int().optional(),
+      // Offseason only: whether advance booking inquiries are accepted.
+      advanceBookingAvailable: z.boolean().default(false),
+      // Optional overrides; sensible text is derived from the fields above.
+      announcement: optionalText,
+      announcementShort: optionalText,
+      ctaLabel: optionalText,
+    })
+    .default({}),
+
   form: z
     .object({
       // Formspree form ID (the part after /f/ in https://formspree.io/f/<id>).

@@ -1,19 +1,32 @@
-import { ArrowRight, CalendarClock, Clock, Home, MapPin, Phone, Repeat } from "lucide-react";
+import {
+  ArrowRight,
+  BadgePercent,
+  CalendarX2,
+  ClipboardCheck,
+  Clock,
+  FileX2,
+  MapPin,
+  Phone,
+  Repeat,
+} from "lucide-react";
 
 import { BUSINESS_HOURS, BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY } from "@/lib/site-config";
 import { IMAGES } from "@/lib/site-images";
 import { IMAGE_ALTS } from "@/lib/services-data";
+import { money, PRICING } from "@/lib/pricing";
+import { SEASON } from "@/lib/season";
 import { ctaButton } from "./buttons";
+import { QuoteCta } from "./quote-cta";
 
 const TRUST = [
-  { icon: Home, label: "Locally Owned & Operated" },
-  { icon: CalendarClock, label: "Flexible Pickup Schedules" },
-  { icon: Clock, label: "Open Seven Days a Week" },
+  { icon: ClipboardCheck, label: "Free Estimates" },
+  { icon: FileX2, label: "No Contracts" },
+  { icon: CalendarX2, label: "Cancel Anytime" },
 ];
 
 // Full-bleed photo hero: eyebrow, H1, description, CTAs and trust indicators on
-// the left, a compact "at a glance" card on the right. The quote form lives in
-// its own section (#quote) so the hero stays within one viewport on desktop.
+// the left, a compact "at a glance" card on the right. The estimate form lives
+// in its own section (#quote) so the hero stays within one viewport on desktop.
 export function Hero() {
   const hours = BUSINESS_HOURS[0];
   return (
@@ -35,7 +48,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-linear-to-r from-primary/90 via-primary/50 to-transparent" />
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-6 pb-14 pt-28 sm:pb-16 sm:pt-32 lg:pb-16 lg:pt-28">
+      <div className="mx-auto w-full max-w-7xl px-6 pb-14 pt-36 sm:pb-16 sm:pt-40 lg:pb-16 lg:pt-36">
         <div className="grid items-center gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-14">
           <div className="max-w-2xl">
             <p className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[0.7rem] font-extrabold uppercase tracking-[0.14em] text-white backdrop-blur-sm sm:text-xs sm:tracking-[0.16em]">
@@ -52,12 +65,13 @@ export function Hero() {
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a href="/#quote" className={ctaButton({ variant: "lime", size: "lg" })}>
-                Get My Quote
+              <QuoteCta source="hero-primary" variant="lime" size="lg">
+                Get My Free Estimate
                 <ArrowRight className="size-4" />
-              </a>
+              </QuoteCta>
               <a
                 href={BUSINESS_PHONE_TEL}
+                data-cta-source="hero-call"
                 className={ctaButton({ variant: "outlineLight", size: "lg" })}
               >
                 <Phone className="size-4" />
@@ -65,7 +79,7 @@ export function Hero() {
               </a>
             </div>
 
-            <ul className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 sm:gap-x-6">
               {TRUST.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2 text-sm font-bold text-white/95">
                   <Icon className="size-4 shrink-0 text-accent" aria-hidden />
@@ -90,20 +104,39 @@ export function Hero() {
                   Clinton Township, Macomb County &amp; surrounding communities
                 </span>
               </li>
-              {hours && (
-                <li className="flex gap-3">
-                  <Clock className="mt-0.5 size-5 shrink-0 text-link" aria-hidden />
-                  <span>
-                    <strong className="block text-primary">Open 7 Days a Week</strong>
-                    {hours.days}, {hours.hours}
-                  </span>
-                </li>
-              )}
               <li className="flex gap-3">
                 <Repeat className="mt-0.5 size-5 shrink-0 text-link" aria-hidden />
                 <span>
-                  <strong className="block text-primary">Recurring Schedules</strong>
-                  Weekly, twice-weekly, biweekly or monthly
+                  <strong className="block text-primary">Straightforward Pricing</strong>
+                  Weekly from {money(PRICING.weeklyOneDogMonthly)}/month · Biweekly from{" "}
+                  {money(PRICING.biweeklyPerVisit)}/visit
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <BadgePercent className="mt-0.5 size-5 shrink-0 text-link" aria-hidden />
+                <span>
+                  <strong className="block text-primary">New Customer Special</strong>
+                  <a href="#offer" className="underline underline-offset-4 hover:text-link">
+                    50% off one month of weekly pickup
+                  </a>
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <Clock className="mt-0.5 size-5 shrink-0 text-link" aria-hidden />
+                <span>
+                  {SEASON.offseason ? (
+                    <>
+                      <strong className="block text-primary">Closed for Winter</strong>
+                      {SEASON.availability}
+                    </>
+                  ) : (
+                    hours && (
+                      <>
+                        <strong className="block text-primary">Open 7 Days a Week</strong>
+                        {hours.days}, {hours.hours}
+                      </>
+                    )
+                  )}
                 </span>
               </li>
             </ul>

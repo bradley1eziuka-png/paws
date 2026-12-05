@@ -10,21 +10,52 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ServiceAreasRouteImport } from './routes/service-areas'
+import { Route as ServiceAreasIndexRouteImport } from './routes/service-areas.index'
+import { Route as ServiceAreasEastpointeRouteImport } from './routes/service-areas.eastpointe'
+import { Route as ServiceAreasFraserRouteImport } from './routes/service-areas.fraser'
+import { Route as ServiceAreasHarperWoodsRouteImport } from './routes/service-areas.harper-woods'
+import { Route as ServiceAreasRosevilleRouteImport } from './routes/service-areas.roseville'
+import { Route as ServiceAreasWarrenRouteImport } from './routes/service-areas.warren'
 import { Route as ServicesFullPropertyCleanupRouteImport } from './routes/services.full-property-cleanup'
 import { Route as ServicesMultiDogCleanupRouteImport } from './routes/services.multi-dog-cleanup'
 import { Route as ServicesOneTimeYardCleanupRouteImport } from './routes/services.one-time-yard-cleanup'
 import { Route as ServicesRecurringPetWasteRemovalRouteImport } from './routes/services.recurring-pet-waste-removal'
 import { Route as ServicesSameDayPoopRemovalRouteImport } from './routes/services.same-day-poop-removal'
+import { Route as ServicesSpringDogPoopCleanupRouteImport } from './routes/services.spring-dog-poop-cleanup'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServiceAreasRoute = ServiceAreasRouteImport.update({
-  id: '/service-areas',
-  path: '/service-areas',
+const ServiceAreasIndexRoute = ServiceAreasIndexRouteImport.update({
+  id: '/service-areas/',
+  path: '/service-areas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasEastpointeRoute = ServiceAreasEastpointeRouteImport.update({
+  id: '/service-areas/eastpointe',
+  path: '/service-areas/eastpointe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasFraserRoute = ServiceAreasFraserRouteImport.update({
+  id: '/service-areas/fraser',
+  path: '/service-areas/fraser',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasHarperWoodsRoute = ServiceAreasHarperWoodsRouteImport.update({
+  id: '/service-areas/harper-woods',
+  path: '/service-areas/harper-woods',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasRosevilleRoute = ServiceAreasRosevilleRouteImport.update({
+  id: '/service-areas/roseville',
+  path: '/service-areas/roseville',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasWarrenRoute = ServiceAreasWarrenRouteImport.update({
+  id: '/service-areas/warren',
+  path: '/service-areas/warren',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesFullPropertyCleanupRoute =
@@ -56,73 +87,121 @@ const ServicesSameDayPoopRemovalRoute =
     path: '/services/same-day-poop-removal',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesSpringDogPoopCleanupRoute =
+  ServicesSpringDogPoopCleanupRouteImport.update({
+    id: '/services/spring-dog-poop-cleanup',
+    path: '/services/spring-dog-poop-cleanup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/service-areas': typeof ServiceAreasRoute
+  '/service-areas/eastpointe': typeof ServiceAreasEastpointeRoute
+  '/service-areas/fraser': typeof ServiceAreasFraserRoute
+  '/service-areas/harper-woods': typeof ServiceAreasHarperWoodsRoute
+  '/service-areas/roseville': typeof ServiceAreasRosevilleRoute
+  '/service-areas/warren': typeof ServiceAreasWarrenRoute
   '/services/full-property-cleanup': typeof ServicesFullPropertyCleanupRoute
   '/services/multi-dog-cleanup': typeof ServicesMultiDogCleanupRoute
   '/services/one-time-yard-cleanup': typeof ServicesOneTimeYardCleanupRoute
   '/services/recurring-pet-waste-removal': typeof ServicesRecurringPetWasteRemovalRoute
   '/services/same-day-poop-removal': typeof ServicesSameDayPoopRemovalRoute
+  '/services/spring-dog-poop-cleanup': typeof ServicesSpringDogPoopCleanupRoute
+  '/service-areas/': typeof ServiceAreasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/service-areas': typeof ServiceAreasRoute
+  '/service-areas/eastpointe': typeof ServiceAreasEastpointeRoute
+  '/service-areas/fraser': typeof ServiceAreasFraserRoute
+  '/service-areas/harper-woods': typeof ServiceAreasHarperWoodsRoute
+  '/service-areas/roseville': typeof ServiceAreasRosevilleRoute
+  '/service-areas/warren': typeof ServiceAreasWarrenRoute
   '/services/full-property-cleanup': typeof ServicesFullPropertyCleanupRoute
   '/services/multi-dog-cleanup': typeof ServicesMultiDogCleanupRoute
   '/services/one-time-yard-cleanup': typeof ServicesOneTimeYardCleanupRoute
   '/services/recurring-pet-waste-removal': typeof ServicesRecurringPetWasteRemovalRoute
   '/services/same-day-poop-removal': typeof ServicesSameDayPoopRemovalRoute
+  '/services/spring-dog-poop-cleanup': typeof ServicesSpringDogPoopCleanupRoute
+  '/service-areas': typeof ServiceAreasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/service-areas': typeof ServiceAreasRoute
+  '/service-areas/eastpointe': typeof ServiceAreasEastpointeRoute
+  '/service-areas/fraser': typeof ServiceAreasFraserRoute
+  '/service-areas/harper-woods': typeof ServiceAreasHarperWoodsRoute
+  '/service-areas/roseville': typeof ServiceAreasRosevilleRoute
+  '/service-areas/warren': typeof ServiceAreasWarrenRoute
   '/services/full-property-cleanup': typeof ServicesFullPropertyCleanupRoute
   '/services/multi-dog-cleanup': typeof ServicesMultiDogCleanupRoute
   '/services/one-time-yard-cleanup': typeof ServicesOneTimeYardCleanupRoute
   '/services/recurring-pet-waste-removal': typeof ServicesRecurringPetWasteRemovalRoute
   '/services/same-day-poop-removal': typeof ServicesSameDayPoopRemovalRoute
+  '/services/spring-dog-poop-cleanup': typeof ServicesSpringDogPoopCleanupRoute
+  '/service-areas/': typeof ServiceAreasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/service-areas'
+    | '/service-areas/eastpointe'
+    | '/service-areas/fraser'
+    | '/service-areas/harper-woods'
+    | '/service-areas/roseville'
+    | '/service-areas/warren'
     | '/services/full-property-cleanup'
     | '/services/multi-dog-cleanup'
     | '/services/one-time-yard-cleanup'
     | '/services/recurring-pet-waste-removal'
     | '/services/same-day-poop-removal'
+    | '/services/spring-dog-poop-cleanup'
+    | '/service-areas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/service-areas'
+    | '/service-areas/eastpointe'
+    | '/service-areas/fraser'
+    | '/service-areas/harper-woods'
+    | '/service-areas/roseville'
+    | '/service-areas/warren'
     | '/services/full-property-cleanup'
     | '/services/multi-dog-cleanup'
     | '/services/one-time-yard-cleanup'
     | '/services/recurring-pet-waste-removal'
     | '/services/same-day-poop-removal'
+    | '/services/spring-dog-poop-cleanup'
+    | '/service-areas'
   id:
     | '__root__'
     | '/'
-    | '/service-areas'
+    | '/service-areas/eastpointe'
+    | '/service-areas/fraser'
+    | '/service-areas/harper-woods'
+    | '/service-areas/roseville'
+    | '/service-areas/warren'
     | '/services/full-property-cleanup'
     | '/services/multi-dog-cleanup'
     | '/services/one-time-yard-cleanup'
     | '/services/recurring-pet-waste-removal'
     | '/services/same-day-poop-removal'
+    | '/services/spring-dog-poop-cleanup'
+    | '/service-areas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ServiceAreasRoute: typeof ServiceAreasRoute
+  ServiceAreasEastpointeRoute: typeof ServiceAreasEastpointeRoute
+  ServiceAreasFraserRoute: typeof ServiceAreasFraserRoute
+  ServiceAreasHarperWoodsRoute: typeof ServiceAreasHarperWoodsRoute
+  ServiceAreasRosevilleRoute: typeof ServiceAreasRosevilleRoute
+  ServiceAreasWarrenRoute: typeof ServiceAreasWarrenRoute
   ServicesFullPropertyCleanupRoute: typeof ServicesFullPropertyCleanupRoute
   ServicesMultiDogCleanupRoute: typeof ServicesMultiDogCleanupRoute
   ServicesOneTimeYardCleanupRoute: typeof ServicesOneTimeYardCleanupRoute
   ServicesRecurringPetWasteRemovalRoute: typeof ServicesRecurringPetWasteRemovalRoute
   ServicesSameDayPoopRemovalRoute: typeof ServicesSameDayPoopRemovalRoute
+  ServicesSpringDogPoopCleanupRoute: typeof ServicesSpringDogPoopCleanupRoute
+  ServiceAreasIndexRoute: typeof ServiceAreasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -134,11 +213,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/service-areas': {
-      id: '/service-areas'
+    '/service-areas/': {
+      id: '/service-areas/'
       path: '/service-areas'
-      fullPath: '/service-areas'
-      preLoaderRoute: typeof ServiceAreasRouteImport
+      fullPath: '/service-areas/'
+      preLoaderRoute: typeof ServiceAreasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/eastpointe': {
+      id: '/service-areas/eastpointe'
+      path: '/service-areas/eastpointe'
+      fullPath: '/service-areas/eastpointe'
+      preLoaderRoute: typeof ServiceAreasEastpointeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/fraser': {
+      id: '/service-areas/fraser'
+      path: '/service-areas/fraser'
+      fullPath: '/service-areas/fraser'
+      preLoaderRoute: typeof ServiceAreasFraserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/harper-woods': {
+      id: '/service-areas/harper-woods'
+      path: '/service-areas/harper-woods'
+      fullPath: '/service-areas/harper-woods'
+      preLoaderRoute: typeof ServiceAreasHarperWoodsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/roseville': {
+      id: '/service-areas/roseville'
+      path: '/service-areas/roseville'
+      fullPath: '/service-areas/roseville'
+      preLoaderRoute: typeof ServiceAreasRosevilleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/warren': {
+      id: '/service-areas/warren'
+      path: '/service-areas/warren'
+      fullPath: '/service-areas/warren'
+      preLoaderRoute: typeof ServiceAreasWarrenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/full-property-cleanup': {
@@ -176,17 +290,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSameDayPoopRemovalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/spring-dog-poop-cleanup': {
+      id: '/services/spring-dog-poop-cleanup'
+      path: '/services/spring-dog-poop-cleanup'
+      fullPath: '/services/spring-dog-poop-cleanup'
+      preLoaderRoute: typeof ServicesSpringDogPoopCleanupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ServiceAreasRoute: ServiceAreasRoute,
+  ServiceAreasEastpointeRoute: ServiceAreasEastpointeRoute,
+  ServiceAreasFraserRoute: ServiceAreasFraserRoute,
+  ServiceAreasHarperWoodsRoute: ServiceAreasHarperWoodsRoute,
+  ServiceAreasRosevilleRoute: ServiceAreasRosevilleRoute,
+  ServiceAreasWarrenRoute: ServiceAreasWarrenRoute,
   ServicesFullPropertyCleanupRoute: ServicesFullPropertyCleanupRoute,
   ServicesMultiDogCleanupRoute: ServicesMultiDogCleanupRoute,
   ServicesOneTimeYardCleanupRoute: ServicesOneTimeYardCleanupRoute,
   ServicesRecurringPetWasteRemovalRoute: ServicesRecurringPetWasteRemovalRoute,
   ServicesSameDayPoopRemovalRoute: ServicesSameDayPoopRemovalRoute,
+  ServicesSpringDogPoopCleanupRoute: ServicesSpringDogPoopCleanupRoute,
+  ServiceAreasIndexRoute: ServiceAreasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

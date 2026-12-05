@@ -7,6 +7,7 @@ import {
   BUSINESS_PHONE_TEL,
   LOCATION_LABEL,
 } from "@/lib/site-config";
+import { SEASON } from "@/lib/season";
 import { SectionHeading } from "./section-heading";
 import { QuoteFormCard } from "./quote-form";
 
@@ -22,7 +23,7 @@ export function QuoteSection() {
             align="left"
             eyebrow="Contact"
             title="Let's Talk About Your Yard"
-            description="Tell us about your property and your dogs. You can also reach us directly by phone or email."
+            description="Tell us about your property and your dogs and we'll follow up with your free estimate. You can also reach us directly by phone or email."
           />
 
           <ul className="mt-8 space-y-4">
@@ -76,8 +77,16 @@ export function QuoteSection() {
                   {BUSINESS_HOURS.map((row) => (
                     <span key={row.days} className="block font-bold text-primary">
                       {row.days}: {row.hours}
+                      {SEASON.offseason && (
+                        <span className="font-medium text-muted-foreground"> (service season)</span>
+                      )}
                     </span>
                   ))}
+                  {SEASON.availability && (
+                    <span className="mt-1 block text-sm text-muted-foreground">
+                      Closed for winter. {SEASON.availability}
+                    </span>
+                  )}
                 </span>
               </li>
             )}

@@ -10,21 +10,33 @@ import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY } from "@/lib/site-config";
 import { isServiceEnabled, SERVICES, type ServiceConfig } from "@/lib/services-data";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
+import { PageHero } from "./page-hero";
+import { SeasonNotice } from "./season-notice";
+import { QuoteCta } from "./quote-cta";
+import { PricingSection } from "./pricing-section";
+import { PromoCallout, PromoSection } from "./promo-section";
+import { SpringSections } from "./spring-sections";
+import { WeeklyDogPricing } from "./weekly-dog-pricing";
+import { QuoteSection } from "./quote-section";
 
 // Generates a complete service page from a single ServiceConfig so all five
 // service pages share one cohesive layout, voice, and visual system.
 // Primary + secondary CTA pair. Same-day service leads with the phone number
 // because availability can only be confirmed by calling.
-function CtaPair({ service }: { service: ServiceConfig }) {
+function CtaPair({ service, source }: { service: ServiceConfig; source: string }) {
   const call = service.primaryCta === "call";
   const quoteBtn = (variant: "lime" | "outlineLight") => (
-    <a href="/#quote" className={ctaButton({ variant, size: "lg" })}>
-      {call ? "Get My Quote" : service.ctaLabel}
+    <QuoteCta source={source} service={service.formOption} variant={variant} size="lg">
+      {call ? "Get My Free Estimate" : service.ctaLabel}
       <ArrowRight className="size-4" />
-    </a>
+    </QuoteCta>
   );
   const callBtn = (variant: "lime" | "outlineLight") => (
-    <a href={BUSINESS_PHONE_TEL} className={ctaButton({ variant, size: "lg" })}>
+    <a
+      href={BUSINESS_PHONE_TEL}
+      data-cta-source={`${source}-call`}
+      className={ctaButton({ variant, size: "lg" })}
+    >
       <Phone className="size-4" />
       {call ? service.ctaLabel : `Call ${BUSINESS_PHONE}`}
     </a>
@@ -37,44 +49,34 @@ function CtaPair({ service }: { service: ServiceConfig }) {
       </div>
       {call && (
         <p className="mt-4 text-balance text-sm font-semibold text-white/85">
-          {BUSINESS_PHONE} &middot; Open Monday &ndash; Sunday, 8 AM &ndash; 4 PM
+          {BUSINESS_PHONE} &middot; In season: Monday &ndash; Sunday, 8 AM &ndash; 4 PM
         </p>
       )}
     </>
   );
 }
 
-export function ServicePage({ service }: { service: ServiceConfig }) {
+export function ServicePage({
+  service,
+  withForm = false,
+}: {
+  service: ServiceConfig;
+  /** Embed the estimate form at the bottom (spring page); wrap the page in SiteLayout formOnPage. */
+  withForm?: boolean;
+}) {
   return (
     <>
       {/* ── Service hero ─────────────────────────────────────────────── */}
-      <section id="top" className="relative isolate flex min-h-[60vh] items-center overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <img
-            src={service.heroImage}
-            alt={service.heroAlt}
-            className="h-full w-full object-cover"
-            loading="eager"
-            fetchPriority="high"
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-primary/88 via-primary/75 to-primary/65" />
-          <div className="absolute inset-0 bg-linear-to-r from-primary/80 via-primary/45 to-primary/30" />
-        </div>
-
-        <div className="mx-auto w-full max-w-4xl px-6 pb-20 pt-32 text-center sm:pb-24 sm:pt-36 lg:pt-40">
-          <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
-            <span className="size-1.5 rounded-full bg-accent" />
-            {service.eyebrow}
-          </p>
-          <h1 className="font-display text-balance text-4xl font-black leading-[1.07] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            {service.h1}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
-            {service.shortDescription}
-          </p>
-          <CtaPair service={service} />
-        </div>
-      </section>
+      <PageHero
+        eyebrow={service.eyebrow}
+        title={service.h1}
+        description={service.shortDescription}
+        image={service.heroImage}
+        alt={service.heroAlt}
+      >
+        <CtaPair service={service} source="service-hero" />
+        <SeasonNotice />
+      </PageHero>
 
       {/* ── Explanation ──────────────────────────────────────────────── */}
       <section className="section-pad bg-background">
@@ -107,10 +109,15 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                   Call {BUSINESS_PHONE}
                 </a>
               ) : (
-                <a href="/#quote" className={ctaButton({ variant: "solid", size: "md" })}>
+                <QuoteCta
+                  source="service-body"
+                  service={service.formOption}
+                  variant="solid"
+                  size="md"
+                >
                   {service.ctaLabel}
                   <ArrowRight className="size-4" />
-                </a>
+                </QuoteCta>
               )}
             </div>
           </div>
@@ -170,34 +177,55 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         </div>
       </section>
 
-      {/* ── Benefits ─────────────────────────────────────────────────── */}
-      <section className="section-pad bg-background">
-        <div className="mx-auto max-w-6xl px-6">
-          <SectionHeading
-            eyebrow="Why It Works"
-            title={`Why Choose ${service.title}`}
-            description="What this service means for you and your yard."
-          />
-          <div className="mt-14 grid gap-6 sm:grid-cols-3 lg:gap-8">
-            {service.benefits.map((benefit) => (
-              <div
-                key={benefit.title}
-                className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-link/40 hover:shadow-[0_20px_45px_-22px_rgba(16,57,31,0.3)]"
-              >
-                <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-accent shadow-sm">
-                  <Check className="size-6" aria-hidden />
-                </span>
-                <h3 className="mt-5 font-display text-lg font-extrabold tracking-tight text-primary">
-                  {benefit.title}
-                </h3>
-                <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground">
-                  {benefit.description}
-                </p>
-              </div>
-            ))}
+      {/* ── Page-specific sections (pricing, offer, spring pricing) ─── */}
+      {service.key === "recurring" && (
+        <>
+          <PricingSection source="recurring-pricing" offerHref="#offer" />
+          <PromoSection source="recurring-promo" />
+        </>
+      )}
+      {service.key === "multiDog" && (
+        <section className="section-pad bg-background">
+          <div className="mx-auto max-w-4xl px-6">
+            <WeeklyDogPricing />
+            <div className="mt-10">
+              <PromoCallout source="multidog-promo" />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+      {service.key === "spring" && <SpringSections />}
+
+      {/* ── Benefits ─────────────────────────────────────────────────── */}
+      {service.benefits.length > 0 && (
+        <section className="section-pad bg-background">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionHeading
+              eyebrow="Why It Works"
+              title={`Why Choose ${service.title}`}
+              description="What this service means for you and your yard."
+            />
+            <div className="mt-14 grid gap-6 sm:grid-cols-3 lg:gap-8">
+              {service.benefits.map((benefit) => (
+                <div
+                  key={benefit.title}
+                  className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-link/40 hover:shadow-[0_20px_45px_-22px_rgba(16,57,31,0.3)]"
+                >
+                  <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-accent shadow-sm">
+                    <Check className="size-6" aria-hidden />
+                  </span>
+                  <h3 className="mt-5 font-display text-lg font-extrabold tracking-tight text-primary">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground">
+                    {benefit.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── Process ──────────────────────────────────────────────────── */}
       <section className="section-pad bg-secondary">
@@ -332,9 +360,11 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/85">
             {COPY.finalCta.body}
           </p>
-          <CtaPair service={service} />
+          <CtaPair service={service} source="service-final" />
         </div>
       </section>
+
+      {withForm && <QuoteSection />}
     </>
   );
 }

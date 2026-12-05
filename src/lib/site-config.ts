@@ -4,6 +4,7 @@
 // ───────────────────────────────────────────────────────────────────────────
 import { DEFAULT_CONTENT } from "@/config/defaults";
 import { siteConfig } from "@/config";
+import { SEASON } from "./season";
 
 const { business, seo, content } = siteConfig;
 
@@ -40,9 +41,19 @@ function withDefaults<T extends Record<string, string>>(
 }
 
 export const COPY = {
-  hero: withDefaults(DEFAULT_CONTENT.hero, content.hero),
+  hero: (() => {
+    const hero = withDefaults(DEFAULT_CONTENT.hero, content.hero);
+    // The seasonal sentence only extends the default description; a custom
+    // subheadline in site.config.json is used exactly as written.
+    return content.hero.subheadline
+      ? hero
+      : { ...hero, subheadline: hero.subheadline + SEASON.heroSuffix };
+  })(),
   about: withDefaults(DEFAULT_CONTENT.about, content.about),
   faqs: content.faqs && content.faqs.length > 0 ? content.faqs : DEFAULT_CONTENT.faqs,
   footerBlurb: content.footerBlurb || DEFAULT_CONTENT.footerBlurb,
-  finalCta: withDefaults(DEFAULT_CONTENT.finalCta, content.finalCta),
+  finalCta: (() => {
+    const cta = withDefaults(DEFAULT_CONTENT.finalCta, content.finalCta);
+    return content.finalCta.body ? cta : { ...cta, body: cta.body + SEASON.heroSuffix };
+  })(),
 };

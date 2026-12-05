@@ -4,7 +4,7 @@ import { COPY } from "@/lib/site-config";
 import { IMAGES } from "@/lib/site-images";
 import { IMAGE_ALTS } from "@/lib/services-data";
 import { SectionHeading } from "./section-heading";
-import { ctaButton } from "./buttons";
+import { QuoteCta } from "./quote-cta";
 
 // "About" section (kept as trust.tsx so the template's structure is intact).
 export function Trust() {
@@ -38,10 +38,10 @@ export function Trust() {
             ))}
           </div>
           <div className="mt-8">
-            <a href="/#quote" className={ctaButton({ variant: "solid", size: "md" })}>
-              Get My Quote
+            <QuoteCta source="about" variant="solid" size="md">
+              Get My Free Estimate
               <ArrowRight className="size-4" />
-            </a>
+            </QuoteCta>
           </div>
         </div>
       </div>

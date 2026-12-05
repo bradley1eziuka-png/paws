@@ -5,8 +5,8 @@
 //    sitemap is written (any stale one is removed), and the app emits
 //    <meta name="robots" content="noindex, nofollow">.
 //  • seo.siteUrl SET    (production): robots.txt allows crawling and points to
-//    the sitemap; sitemap.xml lists the homepage, service-areas hub and every
-//    enabled service page; canonical / og:url / absolute URLs switch on.
+//    the sitemap; sitemap.xml lists the homepage, service-areas hub, every
+//    enabled service page, the spring cleanup page and the city pages; canonical / og:url / absolute URLs switch on.
 import { readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -56,10 +56,17 @@ const SERVICE_PATHS = {
   fullProperty: "full-property-cleanup",
   multiDog: "multi-dog-cleanup",
 };
+// Pages that are always published (not controlled by services.enabled).
+const SPRING_PATH = "/services/spring-dog-poop-cleanup";
+const CITY_PATHS = ["warren", "roseville", "fraser", "eastpointe", "harper-woods"].map(
+  (c) => `/service-areas/${c}`,
+);
 const paths = [
   "/",
   "/service-areas",
   ...config.services.enabled.map((k) => `/services/${SERVICE_PATHS[k]}`),
+  SPRING_PATH,
+  ...CITY_PATHS,
 ];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

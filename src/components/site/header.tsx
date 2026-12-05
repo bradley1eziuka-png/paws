@@ -3,9 +3,10 @@ import { ChevronDown, Menu, Phone, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
-import { SERVICE_LIST } from "@/lib/services-data";
+import { SERVICE_LIST, SPRING_PATH } from "@/lib/services-data";
 import { ctaButton } from "./buttons";
 import { Logo } from "./logo";
+import { useQuoteTarget } from "./quote-cta";
 
 // Top-level nav links (absolute hashes so they resolve correctly from any
 // route, including the service pages).
@@ -35,6 +36,7 @@ export function Header() {
     };
   }, [open]);
 
+  const quoteTarget = useQuoteTarget();
   const solid = scrolled || open;
   const hov = solid ? "hover:text-link" : "hover:text-accent";
 
@@ -109,6 +111,12 @@ export function Header() {
                     {service.title}
                   </a>
                 ))}
+                <a
+                  href={SPRING_PATH}
+                  className="block rounded-lg px-4 py-3 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-link"
+                >
+                  Spring Dog Poop Cleanup
+                </a>
               </div>
             </div>
           </div>
@@ -139,8 +147,12 @@ export function Header() {
             <Phone className={cn("size-4", solid ? "text-link" : "text-accent")} />
             {BUSINESS_PHONE}
           </a>
-          <a href="/#quote" className={ctaButton({ variant: "lime", size: "sm" })}>
-            Get My Quote
+          <a
+            href={quoteTarget}
+            data-cta-source="header-estimate"
+            className={ctaButton({ variant: "lime", size: "sm" })}
+          >
+            Free Estimate
           </a>
         </div>
 
@@ -219,6 +231,16 @@ export function Header() {
                         {service.title}
                       </a>
                     ))}
+                    <a
+                      href={SPRING_PATH}
+                      onClick={() => {
+                        setServicesOpen(false);
+                        setOpen(false);
+                      }}
+                      className="block rounded-lg px-3 py-2.5 text-[0.95rem] font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-link"
+                    >
+                      Spring Dog Poop Cleanup
+                    </a>
                   </div>
                 )}
               </div>
@@ -244,11 +266,12 @@ export function Header() {
                 {BUSINESS_PHONE}
               </a>
               <a
-                href="/#quote"
+                href={quoteTarget}
+                data-cta-source="menu-estimate"
                 onClick={() => setOpen(false)}
                 className={cn(ctaButton({ variant: "lime", size: "md" }), "mt-3 w-full")}
               >
-                Get My Quote
+                Get My Free Estimate
               </a>
             </div>
           </div>

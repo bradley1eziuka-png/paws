@@ -6,9 +6,10 @@
 // property, multi-dog) are grouped into five service categories. Every service
 // page is generated from this single source of truth.
 //
-// Rules for copy in this file: no pricing, no guarantees, no guaranteed
-// same-day availability, no licensing / insurance / sanitation / health claims,
-// no customer or cleanup counts, no reviews.
+// Rules for copy in this file: prices only from src/lib/pricing.ts (confirmed
+// by the owner), no guarantees, no guaranteed same-day availability, no
+// licensing / insurance / sanitation / health claims, no customer or cleanup
+// counts, no reviews. Seasonal wording comes from src/lib/season.ts.
 //
 // To hide a service, remove its key from site.config.json → services.enabled.
 // Its page then returns 404 and it disappears from the nav, footer, homepage
@@ -17,6 +18,11 @@
 
 import { siteConfig, type ServiceKey } from "@/config";
 import { IMAGES } from "./site-images";
+import { money, PRICING, SPRING_EXAMPLE_PRICE } from "./pricing";
+import { SEASON } from "./season";
+
+export const SPRING_PATH = "/services/spring-dog-poop-cleanup";
+export const SPRING_OPTION = "Spring Cleanup / Advance Booking";
 
 export type ServiceStep = { number: string; title: string; description: string };
 export type ServiceBenefit = { title: string; description: string };
@@ -24,7 +30,8 @@ export type ServiceFaq = { q: string; a: string };
 export type GalleryItem = { src: string; alt: string; label: string };
 
 export interface ServiceConfig {
-  key: ServiceKey;
+  /** "spring" is the seasonal landing page; it is not part of services.enabled. */
+  key: ServiceKey | "spring";
   slug: string;
   path: string;
   /** Short label used in navigation, cards and links. */
@@ -92,23 +99,22 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     title: "Recurring Dog Poop Pickup",
     h1: "Weekly & Recurring Dog Poop Pickup in Macomb County, MI",
     eyebrow: "Weekly · Twice-Weekly · Biweekly · Monthly",
-    shortDescription:
-      "Weekly, twice-weekly, biweekly and monthly dog poop pickup for Macomb County homes, so scooping stops living on your to-do list.",
+    shortDescription: `Weekly dog poop pickup starting at ${money(PRICING.weeklyOneDogMonthly)}/month, plus biweekly, twice-weekly and monthly options for Macomb County homes. Free estimates, no contracts.`,
     metaTitle: "Weekly Dog Poop Pickup in Macomb County | Paws & Pickup",
-    metaDescription:
-      "Weekly, twice-weekly, biweekly or monthly dog poop pickup in Macomb County and Clinton Township. Flexible recurring pet waste removal. Request a quote.",
-    ctaLabel: "Get My Recurring Pickup Quote",
+    metaDescription: `Weekly dog poop pickup starting at ${money(PRICING.weeklyOneDogMonthly)}/month in Macomb County and Clinton Township. Biweekly from ${money(PRICING.biweeklyPerVisit)}/visit. Free estimates, no contracts.`,
+    ctaLabel: "Get My Free Recurring Estimate",
     primaryCta: "quote",
     explanation: {
       title: "Recurring Pet Waste Removal on a Schedule That Fits",
-      body: "Dog waste adds up quickly, and cleaning it up is rarely anyone's favorite weekend chore. With recurring service, Paws & Pickup visits on the schedule you choose, so your yard stays ready for kids, pets and backyard plans without it sitting on your to-do list.\n\nIf you're not sure which frequency to pick, you don't have to guess. Tell us about your yard and how many dogs you have, and we'll help you choose a schedule. If your needs change later, let us know and we'll talk through your options.",
+      body: "Dog waste adds up quickly, and cleaning it up is rarely anyone's favorite weekend chore. With recurring service, Paws & Pickup visits on the schedule you choose, so your yard stays ready for kids, pets and backyard plans without it sitting on your to-do list.\n\nThere are no long-term contracts, and recurring customers can cancel anytime. If you're not sure which frequency to pick, you don't have to guess. Tell us about your yard and how many dogs you have, and we'll help you choose a schedule.",
     },
     highlights: [
-      "Weekly pickup",
-      "Twice-weekly pickup",
-      "Biweekly pickup",
-      "Monthly pickup",
+      "Weekly and biweekly pickup",
+      "Twice-weekly and monthly options",
+      "Free estimates",
+      "No contracts, cancel anytime",
       "Single-dog and multi-dog households",
+      "Arrival and completion texts",
     ],
     detail: {
       eyebrow: "Choosing a Schedule",
@@ -133,8 +139,8 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
           body: "Occasional help for lighter cleanup needs.",
         },
         {
-          title: "Starting With a Cleanup",
-          body: "If waste has already built up, begin with a one-time catch-up cleanup and move to recurring service from there.",
+          title: "Starting With a Spring Cleanup",
+          body: "If waste has built up over winter, an initial spring cleanup may be needed before regular visits begin. We assess your yard during the free estimate.",
         },
         {
           title: "One Dog or Several",
@@ -145,69 +151,86 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     alsoSee: [
       { label: "multi-dog household cleanup", href: "/services/multi-dog-cleanup" },
       { label: "one-time yard cleanup", href: "/services/one-time-yard-cleanup" },
+      { label: "spring dog poop cleanup", href: SPRING_PATH },
     ],
     benefits: [
       {
-        title: "Choose Your Frequency",
+        title: "No Contracts",
         description:
-          "Four recurring schedules, from twice a week to once a month, so the service matches how your yard is actually used.",
+          "Recurring service without a long-term agreement. Cancel anytime if your needs change.",
       },
       {
-        title: "A Chore Off Your List",
+        title: "Stay Informed",
         description:
-          "Once your schedule is set, there's one less weekly task to remember or plan around.",
+          "You get a text when Paws & Pickup arrives and another when your cleanup is complete.",
       },
       {
-        title: "A Local Business You Can Reach",
+        title: "Local and Reachable",
         description:
-          "We're based in Clinton Township and open seven days a week, 8 AM to 4 PM, so it's easy to get in touch when your needs change.",
+          "We're a locally owned business based in Clinton Township, so it's easy to get in touch when your needs change.",
       },
     ],
     process: [
       {
         number: "01",
-        title: "Tell Us About Your Yard",
+        title: "Request Your Free Estimate",
         description:
-          "Share your city or ZIP code, how many dogs you have and any details we should know.",
+          "Share your city or ZIP code, how many dogs you have and the schedule you have in mind.",
       },
       {
         number: "02",
-        title: "Pick a Frequency",
+        title: "Find the Right Plan",
         description:
-          "Choose weekly, twice-weekly, biweekly or monthly pickup, or ask what we'd suggest.",
+          "We assess your yard and help you pick a frequency. If an initial spring cleanup is needed, we explain the pricing first.",
       },
       {
         number: "03",
         title: "Come Home to a Cleaner Yard",
         description:
-          "We visit on your schedule so your outdoor space is ready when you want to use it.",
+          "We visit on your schedule and text you when we arrive and when the cleanup is done.",
       },
     ],
     gallery: [img("happyDog", "Happy Dogs"), img("neighborhood", "Macomb County Neighborhoods")],
     faqs: [
       {
+        q: "How much does weekly dog poop pickup cost?",
+        a: `Weekly service starts at ${money(PRICING.weeklyOneDogMonthly)} per month for one dog, and each additional dog adds ${money(PRICING.weeklyAdditionalDogMonthly)} per month. Weekly service is billed monthly.`,
+      },
+      {
+        q: "How much does biweekly pickup cost?",
+        a: `Biweekly cleanup starts at ${money(PRICING.biweeklyPerVisit)} per visit. Contact Paws & Pickup for a personalized estimate based on your household.`,
+      },
+      {
+        q: "Do I have to sign a contract?",
+        a: "No. Recurring customers can cancel anytime without a long-term contract.",
+      },
+      {
         q: "Which recurring schedules are available?",
-        a: "We offer weekly, twice-weekly, biweekly and monthly pet waste removal. Tell us about your yard and dogs in the quote form and we'll help you choose.",
+        a: "We offer weekly, twice-weekly, biweekly and monthly pet waste removal. Weekly and biweekly pricing is listed above; twice-weekly and monthly service are quoted in a free estimate.",
       },
       {
         q: "How do I choose between weekly and twice-weekly pickup?",
         a: "Weekly pickup is a practical starting point for many households. Twice-weekly pickup can suit busier yards or homes with multiple dogs. If you're unsure, describe your yard and we'll help you pick.",
       },
       {
-        q: "Can I start with a cleanup before recurring service begins?",
-        a: "Yes. If waste has already accumulated, a one-time catch-up cleanup can come first, followed by recurring pickup to keep up with it.",
+        q: "Will I need an initial spring cleanup?",
+        a: `Only if accumulated winter waste makes one necessary, which we determine when we assess your yard during the free estimate. When it is required, the charge is double the applicable regular price. For a one-dog household on weekly service, that would be ${money(SPRING_EXAMPLE_PRICE)}.`,
+      },
+      {
+        q: "How does the new-customer discount work?",
+        a: "New customers on weekly service receive 50% off their first month if no initial spring cleanup is needed. If an initial spring cleanup is required, the discount applies to the second month.",
       },
       {
         q: "Can I change my schedule later?",
-        a: "If your household's needs change, get in touch and we'll talk through your options. Call (313) 300-0810 or email paws2pickup@gmail.com.",
+        a: "If your household's needs change, get in touch and we'll talk through your options. Call (313) 300-0810 or email paws2pickup@gmail.com. There's no contract, and you can cancel anytime.",
       },
       {
         q: "Do you offer recurring service outside Clinton Township?",
         a: "Yes. We serve Macomb County and surrounding communities, including Roseville, Fraser, Warren, Sterling Heights, Eastpointe, Grosse Pointe, St. Clair Shores, Mount Clemens, Harper Woods and Utica.",
       },
       {
-        q: "How do I get a recurring pickup quote?",
-        a: "Use the quote form, call (313) 300-0810 or email paws2pickup@gmail.com with your location, number of dogs and the frequency you have in mind.",
+        q: "How do I get a free recurring pickup estimate?",
+        a: "Use the estimate form, call (313) 300-0810 or email paws2pickup@gmail.com with your location, number of dogs and the frequency you have in mind.",
       },
     ],
     related: ["multiDog", "oneTime", "fullProperty"],
@@ -223,25 +246,26 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     h1: "One-Time Dog Poop Cleanup in Macomb County, MI",
     eyebrow: "Seasonal & Catch-Up Cleanups",
     shortDescription:
-      "A one-time dog poop cleanup for waste that has built up, spring cleanups after Michigan winters and yard prep before guests arrive.",
+      "A one-time dog poop cleanup for waste that has built up, spring cleanups after Michigan winters and yard prep before guests arrive. Free estimates.",
     metaTitle: "One-Time Dog Poop Cleanup in Macomb County | Paws & Pickup",
     metaDescription:
-      "One-time dog poop cleanup in Macomb County and Clinton Township. Seasonal, spring and catch-up pet waste removal for your yard. Request a quote.",
-    ctaLabel: "Request a Yard Cleanup Quote",
+      "One-time dog poop cleanup in Macomb County and Clinton Township. Spring and catch-up pet waste removal for your yard. Request a free estimate.",
+    ctaLabel: "Request a Free Cleanup Estimate",
     primaryCta: "quote",
     explanation: {
       title: "A Fresh Start for Your Yard",
-      body: "Sometimes you don't need ongoing service. You just need the yard dealt with. A one-time cleanup is a practical choice when waste has accumulated faster than you can keep up with, such as after a long Michigan winter.\n\nIt's also useful before a backyard gathering, when you're moving into or out of a property, or when you're simply too busy to get to it. If you like how the yard looks afterward, you can ask about moving to a recurring schedule.",
+      body: "Sometimes you don't need ongoing service. You just need the yard dealt with. A one-time cleanup is a practical choice when waste has accumulated faster than you can keep up with, such as after a long Michigan winter.\n\nIt's also useful before a backyard gathering, when you're moving into or out of a property, or when you're simply too busy to get to it. If you like how the yard looks afterward, you can ask about moving to a recurring schedule.\n\nOne-time cleanups are priced through a personalized free estimate, so you'll know the cost before you commit. Collected waste normally goes in your trash bin, and off-site removal is available for an additional fee.",
     },
     highlights: [
+      "Free estimates",
       "Spring and seasonal cleanups",
       "Catch-up cleanups for accumulated waste",
-      "Prep before gatherings or a move",
+      "Optional off-site waste removal (additional fee)",
       "Option to switch to recurring service",
     ],
     detail: {
-      eyebrow: "Requesting a Quote",
-      title: "What to Include When You Request a Quote",
+      eyebrow: "Free Estimates",
+      title: "What to Include When You Request an Estimate",
       intro:
         "A few details help us understand the job. Share what you can, and we'll follow up with questions if we need more.",
       items: [
@@ -269,6 +293,7 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
       ],
     },
     alsoSee: [
+      { label: "spring dog poop cleanup", href: SPRING_PATH },
       { label: "recurring dog poop pickup", href: "/services/recurring-pet-waste-removal" },
       { label: "full yard cleanup", href: "/services/full-property-cleanup" },
     ],
@@ -291,15 +316,16 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     process: [
       {
         number: "01",
-        title: "Describe the Cleanup",
+        title: "Request Your Free Estimate",
         description:
           "Let us know the size of the yard, how many dogs you have and roughly how long it's been.",
       },
       {
         number: "02",
         title: "Schedule Your Visit",
-        description:
-          "We'll find a day that works for your one-time cleanup within our 8 AM to 4 PM hours.",
+        description: SEASON.offseason
+          ? `We're closed for winter and resume regular service in ${SEASON.reopeningMonth}. Advance booking inquiries are welcome, and we'll be in touch to discuss timing.`
+          : "We'll find a day that works for your one-time cleanup within our 8 AM to 4 PM hours.",
       },
       {
         number: "03",
@@ -322,6 +348,20 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
         a: "Yes. If you'd like to keep the yard clean going forward, ask about weekly, twice-weekly, biweekly or monthly pickup.",
       },
       {
+        q: "How much does a one-time cleanup cost?",
+        a: "One-time cleanups are priced through a personalized free estimate based on your yard and how much waste has accumulated. Contact Paws & Pickup to get started.",
+      },
+      {
+        q: "What happens to the waste you collect?",
+        a: "Collected waste is normally placed in your trash bin. Off-site removal is available for an additional fee.",
+      },
+      {
+        q: "Is a one-time cleanup available right now?",
+        a: SEASON.offseason
+          ? `Paws & Pickup is closed for winter and resumes regular service in ${SEASON.reopeningMonth}. You can request a free estimate now to plan ahead for a spring cleanup.`
+          : "Request a free estimate and we'll be in touch to talk through timing.",
+      },
+      {
         q: "What should I tell you when I request a one-time cleanup?",
         a: "Your city or ZIP code, the number of dogs, which areas of the property need attention and about how long it's been since the last cleanup. Any extra detail helps us plan.",
       },
@@ -339,7 +379,7 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     h1: "Same-Day Dog Poop Removal in Clinton Township, MI",
     eyebrow: "Subject to Availability",
     shortDescription:
-      "Need your yard cleaned up quickly? Call to check same-day availability. We're open seven days a week, 8 AM to 4 PM.",
+      "Need your yard cleaned up quickly? Call to check same-day availability. During our service season we're open Monday through Sunday, 8 AM to 4 PM.",
     metaTitle: "Same-Day Dog Poop Removal in Clinton Township | Paws & Pickup",
     metaDescription:
       "Need dog poop removed quickly? Call Paws & Pickup to check same-day pet waste cleanup availability in Clinton Township and Macomb County.",
@@ -347,12 +387,12 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     primaryCta: "call",
     explanation: {
       title: "A Quick Turnaround When Plans Change",
-      body: "Company is coming over or the yard simply got away from you. When you need pet waste removed quickly, call us and we'll do our best to fit you in.\n\nSame-day cleanups depend on our schedule for the day, so availability isn't guaranteed, and this isn't a 24-hour service. The fastest way to find out is to call during business hours. We're open Monday through Sunday, 8 AM to 4 PM, including weekends.",
+      body: "Company is coming over or the yard simply got away from you. When you need pet waste removed quickly, call us and we'll do our best to fit you in.\n\nSame-day cleanups depend on our schedule for the day, so availability isn't guaranteed, and this isn't a 24-hour service. The fastest way to find out is to call during business hours. During our service season we're open Monday through Sunday, 8 AM to 4 PM, including weekends.",
     },
     highlights: [
       "Same-day requests when the schedule allows",
       "Last-minute and urgent cleanups",
-      "Open seven days a week, 8 AM to 4 PM",
+      "In season: Monday – Sunday, 8 AM to 4 PM",
       "Call for the fastest answer",
     ],
     detail: {
@@ -375,7 +415,7 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
         },
         {
           title: "Weekend Requests",
-          body: "We're open Saturday and Sunday during business hours, so weekends are worth a call.",
+          body: "In season we're open Saturday and Sunday during business hours, so weekends are worth a call.",
         },
         {
           title: "Call to Confirm",
@@ -389,6 +429,7 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     },
     alsoSee: [
       { label: "one-time yard cleanup", href: "/services/one-time-yard-cleanup" },
+      { label: "spring dog poop cleanup", href: SPRING_PATH },
       { label: "recurring dog poop pickup", href: "/services/recurring-pet-waste-removal" },
     ],
     benefits: [
@@ -398,8 +439,9 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
           "Last-minute event or unexpected guests? Reach out and we'll see what's possible.",
       },
       {
-        title: "Open Seven Days a Week",
-        description: "We're available Monday through Sunday from 8 AM to 4 PM, including weekends.",
+        title: "Seven Days a Week in Season",
+        description:
+          "During our service season we're available Monday through Sunday from 8 AM to 4 PM, including weekends.",
       },
       {
         title: "Honest About Availability",
@@ -434,11 +476,11 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
       },
       {
         q: "Is this a 24-hour emergency service?",
-        a: "No. We're open Monday through Sunday, 8 AM to 4 PM. Same-day requests are handled within those hours when the schedule allows.",
+        a: "No. During our service season we're open Monday through Sunday, 8 AM to 4 PM. Same-day requests are handled within those hours when the schedule allows.",
       },
       {
         q: "What's the fastest way to request an urgent cleanup?",
-        a: 'Call (313) 300-0810 during business hours. You can also submit the quote form and choose "Same-day or emergency cleanup," but a call is quicker for same-day requests.',
+        a: 'Call (313) 300-0810 during business hours. You can also submit the estimate form and choose "Same-day or emergency cleanup," but a call is quicker for same-day requests.',
       },
       {
         q: "What if you can't fit me in today?",
@@ -448,7 +490,7 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     related: ["oneTime", "fullProperty", "recurring"],
     heroImage: IMAGES.sameDay,
     heroAlt: IMAGE_ALTS.sameDay,
-    formOption: "Same-day or emergency cleanup",
+    formOption: SEASON.offseason ? SPRING_OPTION : "Same-day or emergency cleanup",
   },
 
   fullProperty: {
@@ -461,18 +503,20 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
       "Dog waste cleanup for the whole residential property: backyards, front lawns, side yards, fence lines and other outdoor areas.",
     metaTitle: "Full Yard Dog Waste Cleanup in Macomb County | Paws & Pickup",
     metaDescription:
-      "Full yard dog waste cleanup for front yards, backyards, side yards and fence lines in Macomb County and Clinton Township. Request a quote.",
-    ctaLabel: "Get My Full Yard Cleanup Quote",
+      "Full yard dog waste cleanup for front yards, backyards, side yards and fence lines in Macomb County and Clinton Township. Request a free estimate.",
+    ctaLabel: "Get My Free Yard Cleanup Estimate",
     primaryCta: "quote",
     explanation: {
       title: "The Whole Property, Not Just One Corner of the Yard",
-      body: "Dogs don't confine themselves to one spot. Waste ends up along fence lines, beside the house, near the driveway and out front where the neighbors walk by.\n\nA full yard cleanup covers the applicable outdoor areas of your residential property. It's a good fit when you want the whole property dealt with, including larger lots with more ground to cover. Tell us which areas matter most when you request a quote.",
+      body: "Dogs don't confine themselves to one spot. Waste ends up along fence lines, beside the house, near the driveway and out front where the neighbors walk by.\n\nA full yard cleanup covers the applicable outdoor areas of your residential property. It's a good fit when you want the whole property dealt with, including larger lots with more ground to cover. Tell us which areas matter most when you request a free, personalized estimate.\n\nCollected waste normally goes in your trash bin, with optional off-site removal available for an additional fee, and our equipment is cleaned between uses.",
     },
     highlights: [
       "Front-yard cleanup",
       "Backyard cleanup",
       "Side-yard cleanup",
       "Fence lines and other applicable areas",
+      "Free personalized estimates",
+      "Equipment cleaned between uses",
     ],
     detail: {
       eyebrow: "Areas of Your Property",
@@ -502,12 +546,13 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
         },
         {
           title: "Larger Properties",
-          body: "More ground to cover means more to keep up with. Describe the size and layout and we'll plan around it.",
+          body: "More ground to cover means more to keep up with. Describe the size and layout and we'll build your free estimate around it.",
         },
       ],
     },
     alsoSee: [
       { label: "one-time yard cleanup", href: "/services/one-time-yard-cleanup" },
+      { label: "spring dog poop cleanup", href: SPRING_PATH },
       { label: "recurring dog poop pickup", href: "/services/recurring-pet-waste-removal" },
     ],
     benefits: [
@@ -530,14 +575,16 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     process: [
       {
         number: "01",
-        title: "Describe Your Property",
+        title: "Request Your Free Estimate",
         description:
           "Tell us about your front, back and side yards and any areas that need extra attention.",
       },
       {
         number: "02",
         title: "Confirm the Plan",
-        description: "We'll go over the details and scheduling with you before the visit.",
+        description: SEASON.offseason
+          ? `We'll go over the details with you. Regular service resumes in ${SEASON.reopeningMonth}, and advance booking inquiries are welcome.`
+          : "We'll go over the details and scheduling with you before the visit.",
       },
       {
         number: "03",
@@ -549,11 +596,25 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     faqs: [
       {
         q: "Which areas of my property can you clean?",
-        a: "Front yards, backyards, side yards, fence lines and other applicable outdoor areas of residential properties. Tell us about your property when you request a quote.",
+        a: "Front yards, backyards, side yards, fence lines and other applicable outdoor areas of residential properties. Tell us about your property when you request your free estimate.",
+      },
+      {
+        q: "Do you offer free estimates for full property cleanups?",
+        a: "Yes. Paws & Pickup provides free, personalized estimates based on your property's size, layout and how much waste has accumulated.",
+      },
+      {
+        q: "What happens to the waste?",
+        a: "Collected waste is normally placed in your trash bin. Off-site removal is available for an additional fee.",
+      },
+      {
+        q: "Is a full property cleanup available right now?",
+        a: SEASON.offseason
+          ? `Paws & Pickup is closed for winter and resumes regular service in ${SEASON.reopeningMonth}. Advance booking inquiries are welcome, so you can request an estimate now.`
+          : "Request a free estimate and we'll be in touch to talk through timing.",
       },
       {
         q: "How do I describe my property's layout?",
-        a: "In the quote form's details box, mention which areas need attention (front, back, side), roughly how large the yard is and anything notable about its layout, such as fenced sections.",
+        a: "In the estimate form's details box, mention which areas need attention (front, back, side), roughly how large the yard is and anything notable about its layout, such as fenced sections.",
       },
       {
         q: "How is this different from a one-time cleanup?",
@@ -579,19 +640,19 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     shortDescription:
       "Pooper scooper service for households with two, three or more dogs, with pickup schedules built around how much your yard has to handle.",
     metaTitle: "Multi-Dog Pooper Scooper Service | Paws & Pickup",
-    metaDescription:
-      "Pooper scooper service for multi-dog households in Macomb County and Clinton Township. Flexible pickup schedules and catch-up cleanups. Request a quote.",
-    ctaLabel: "Get My Multi-Dog Quote",
+    metaDescription: `Pooper scooper service for multi-dog households in Macomb County. Weekly pickup from ${money(PRICING.weeklyOneDogMonthly)}/month for one dog, ${money(PRICING.weeklyAdditionalDogMonthly)} more per added dog. Free estimates.`,
+    ctaLabel: "Get My Multi-Dog Estimate",
     primaryCta: "quote",
     explanation: {
       title: "More Dogs, More to Keep Up With",
-      body: "More dogs means more waste, and a yard can get away from you fast. Households with two, three or more dogs often look at more frequent visits so the yard stays comfortable to use.\n\nTell us how many dogs you have (the quote form offers 1, 2, 3 or 4 or more) and we'll help you find a schedule that makes sense for your home. Your quote is based on your household's needs.",
+      body: `More dogs means more waste, and a yard can get away from you fast. Households with two, three or more dogs often look at more frequent visits so the yard stays comfortable to use.\n\nTell us how many dogs you have (the estimate form offers 1, 2, 3 or 4 or more) and we'll help you find a schedule that makes sense for your home.\n\nFor weekly service, pricing starts at ${money(PRICING.weeklyOneDogMonthly)} per month for one dog, and each additional dog adds ${money(PRICING.weeklyAdditionalDogMonthly)} per month. Other schedules are quoted through a free estimate.`,
     },
     highlights: [
       "Households with 2, 3 or 4+ dogs",
+      "Weekly pricing that adds just $10/month per extra dog",
       "Twice-weekly and weekly schedules available",
-      "One-time catch-up cleanups",
-      "Personalized quotes for your household",
+      "Free personalized estimates",
+      "No contracts, cancel anytime",
     ],
     detail: {
       eyebrow: "Planning Your Service",
@@ -619,14 +680,15 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
           body: "Keep the yard from backing up again with visits on a schedule you choose.",
         },
         {
-          title: "A Personalized Quote",
-          body: "Tell us about your dogs and your yard and we'll build the quote around your household.",
+          title: "A Free Personalized Estimate",
+          body: "Tell us about your dogs and your yard and we'll build the estimate around your household.",
         },
       ],
     },
     alsoSee: [
       { label: "recurring dog poop pickup", href: "/services/recurring-pet-waste-removal" },
       { label: "one-time yard cleanup", href: "/services/one-time-yard-cleanup" },
+      { label: "spring dog poop cleanup", href: SPRING_PATH },
     ],
     benefits: [
       {
@@ -650,7 +712,7 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
         number: "01",
         title: "Tell Us About Your Pack",
         description:
-          "Choose 1, 2, 3 or 4 or more dogs in the quote form and share anything we should know.",
+          "Choose 1, 2, 3 or 4 or more dogs in the estimate form and share anything we should know.",
       },
       {
         number: "02",
@@ -669,7 +731,11 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     faqs: [
       {
         q: "Do you service households with more than one dog?",
-        a: "Yes. We work with single-dog and multi-dog households. Tell us how many dogs you have when you request a quote.",
+        a: "Yes. We work with single-dog and multi-dog households. Tell us how many dogs you have when you request your free estimate.",
+      },
+      {
+        q: "How much does weekly service cost for more than one dog?",
+        a: `Weekly service is ${money(PRICING.weeklyOneDogMonthly)} per month for one dog, ${money(PRICING.weeklyOneDogMonthly + PRICING.weeklyAdditionalDogMonthly)} for two, ${money(PRICING.weeklyOneDogMonthly + 2 * PRICING.weeklyAdditionalDogMonthly)} for three and ${money(PRICING.weeklyOneDogMonthly + 3 * PRICING.weeklyAdditionalDogMonthly)} for four. Each additional dog adds ${money(PRICING.weeklyAdditionalDogMonthly)} per month. These prices apply to weekly service only; other schedules are quoted in a free estimate.`,
       },
       {
         q: "How often should I schedule pickup with several dogs?",
@@ -681,7 +747,7 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
       },
       {
         q: "How many dogs can I list in the quote form?",
-        a: "The form offers 1 dog, 2 dogs, 3 dogs or 4 or more dogs. Whatever your household looks like, tell us in the details box and we'll take it from there.",
+        a: "The form offers 1 dog, 2 dogs, 3 dogs or 4 or more dogs. Whatever your household looks like, tell us in the details box and we'll prepare a personalized estimate.",
       },
     ],
     related: ["recurring", "oneTime", "fullProperty"],
@@ -690,6 +756,70 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     formOption: "Weekly pickup",
   },
 };
+
+// Offseason overrides. While the business is closed for winter, same-day and
+// emergency cleanup cannot be requested, so that page keeps its URL, metadata
+// and search intent but swaps its call-now CTA for an advance-booking one.
+const SEASONAL_OVERRIDES: Partial<Record<ServiceKey, Partial<Omit<ServiceConfig, "key">>>> =
+  SEASON.offseason
+    ? {
+        sameDay: {
+          eyebrow: "Unavailable During the Winter Closure",
+          shortDescription: `Same-day and emergency cleanups are unavailable while we're closed for winter. Regular service resumes in ${SEASON.reopeningMonth}${SEASON.advanceBooking ? ", and advance booking inquiries are welcome" : ""}. After reopening, same-day service is subject to availability.`,
+          ctaLabel: "Request a Free Estimate",
+          primaryCta: "quote",
+          explanation: {
+            title: "A Quick Turnaround, After We Reopen",
+            body: `Paws & Pickup is closed for winter, so same-day and emergency cleanups are not available right now. Regular service resumes in ${SEASON.reopeningMonth}${SEASON.advanceBooking ? `, and we're accepting advance booking inquiries in the meantime. You can request a free estimate and discuss spring service` : ""}.\n\nOnce we reopen, same-day cleanups depend on our schedule for the day, so availability isn't guaranteed, and this isn't a 24-hour service. During our service season we're open Monday through Sunday, 8 AM to 4 PM, including weekends.`,
+          },
+          highlights: [
+            "Closed for winter, reopening in " + SEASON.reopeningMonth,
+            "Advance booking inquiries welcome",
+            "Same-day requests subject to availability after reopening",
+            "Not a 24-hour service",
+          ],
+          process: [
+            {
+              number: "01",
+              title: "Request a Free Estimate",
+              description:
+                "Tell us about your yard and the cleanup you have in mind. This is the best way to get on the schedule now.",
+            },
+            {
+              number: "02",
+              title: "We Plan Your Spring Service",
+              description: `We'll be in touch to discuss your needs. Regular service resumes in ${SEASON.reopeningMonth}.`,
+            },
+            {
+              number: "03",
+              title: "Same-Day Help Once We're Open",
+              description:
+                "After reopening, call to ask about same-day availability. It depends on that day's schedule.",
+            },
+          ],
+          faqs: [
+            {
+              q: "Is same-day or emergency cleanup available right now?",
+              a: `No. Same-day and emergency cleanups are unavailable during our winter closure. Regular service resumes in ${SEASON.reopeningMonth}.`,
+            },
+            {
+              q: "Can I still book a cleanup in advance?",
+              a: SEASON.advanceBooking
+                ? "Yes. Advance booking inquiries are welcome. Request a free estimate and we'll be in touch to discuss your spring service."
+                : "Contact us to ask about the schedule.",
+            },
+            {
+              q: "Will you guarantee same-day service once you reopen?",
+              a: "No. Same-day cleanups depend on our schedule that day. Call us as early as you can and we'll tell you what's available.",
+            },
+            {
+              q: "Is this a 24-hour emergency service?",
+              a: "No. During our service season we're open Monday through Sunday, 8 AM to 4 PM, and same-day requests are handled within those hours when the schedule allows.",
+            },
+          ],
+        },
+      }
+    : {};
 
 const { enabled, overrides } = siteConfig.services;
 
@@ -702,6 +832,7 @@ export const SERVICES = Object.fromEntries(
       {
         key,
         ...base,
+        ...(SEASONAL_OVERRIDES[key] ?? {}),
         title: o.title || base.title,
         shortDescription: o.shortDescription || base.shortDescription,
       } satisfies ServiceConfig,
@@ -715,15 +846,26 @@ export function isServiceEnabled(key: ServiceKey) {
   return enabled.includes(key);
 }
 
-/** Options for the quote form's "Desired service" menu (order matters). */
+/** Options for the estimate form's "Desired service" menu (order matters). */
 export const SERVICE_FORM_OPTIONS = [
   "Weekly pickup",
   "Twice-weekly pickup",
   "Biweekly pickup",
   "Monthly pickup",
   "One-time cleanup",
-  "Same-day or emergency cleanup",
+  SPRING_OPTION,
+  ...(SEASON.offseason ? [] : (["Same-day or emergency cleanup"] as const)),
   "Other / Not sure",
 ] as const;
+
+/** Short URL values for pre-selecting a service: /?service=weekly#quote */
+export const SERVICE_PARAMS: Record<string, string> = {
+  weekly: "Weekly pickup",
+  biweekly: "Biweekly pickup",
+  onetime: "One-time cleanup",
+  spring: SPRING_OPTION,
+  sameday: "Same-day or emergency cleanup",
+  other: "Other / Not sure",
+};
 
 export const DOG_COUNT_OPTIONS = ["1 dog", "2 dogs", "3 dogs", "4 or more dogs"] as const;

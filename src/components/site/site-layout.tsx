@@ -4,8 +4,10 @@ import { Phone } from "lucide-react";
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { ctaButton } from "./buttons";
+import { AnnouncementBar } from "./announcement-bar";
 import { Header } from "./header";
 import { Footer } from "./footer";
+import { QuoteTargetContext, useQuoteTarget } from "./quote-cta";
 
 const isField = (el: EventTarget | null) =>
   el instanceof HTMLElement && ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName);
@@ -24,7 +26,7 @@ function MobileCtaBar() {
     // bar would otherwise sit on top of them on short phones.
     const targets = [
       ...document.querySelectorAll<HTMLElement>(
-        '#quote, #top a[href^="tel:"], #top a[href="/#quote"]',
+        '#quote, #top a[href^="tel:"], #top [data-cta-source]',
       ),
     ];
     const visible = new Set<Element>();
@@ -50,6 +52,7 @@ function MobileCtaBar() {
     };
   }, []);
 
+  const quoteTarget = useQuoteTarget();
   const hidden = quoteVisible || fieldFocused;
   return (
     <div
@@ -66,22 +69,37 @@ function MobileCtaBar() {
         Call Now
         <span className="sr-only">: {BUSINESS_PHONE}</span>
       </a>
-      <a href="/#quote" className={ctaButton({ variant: "lime", size: "md" })}>
-        Get My Quote
+      <a
+        href={quoteTarget}
+        data-cta-source="mobile-bar-estimate"
+        className={ctaButton({ variant: "lime", size: "md" })}
+      >
+        Free Estimate
       </a>
     </div>
   );
 }
 
-// Shared chrome (sticky header + footer) used by the homepage and every
-// service page.
-export function SiteLayout({ children }: { children: ReactNode }) {
+// Shared chrome (sticky header, seasonal announcement, footer, mobile CTA bar)
+// used by the homepage and every inner page. Pass `formOnPage` on pages that
+// embed the estimate form so every "Get My Free Estimate" button scrolls to it
+// instead of leaving the page.
+export function SiteLayout({
+  children,
+  formOnPage = false,
+}: {
+  children: ReactNode;
+  formOnPage?: boolean;
+}) {
   return (
-    <div className="overflow-x-hidden pb-[4.5rem] lg:pb-0">
-      <Header />
-      <main>{children}</main>
-      <Footer />
-      <MobileCtaBar />
-    </div>
+    <QuoteTargetContext.Provider value={formOnPage ? "#quote" : "/#quote"}>
+      <div className="relative overflow-x-hidden pb-[4.5rem] lg:pb-0">
+        <Header />
+        <AnnouncementBar />
+        <main>{children}</main>
+        <Footer />
+        <MobileCtaBar />
+      </div>
+    </QuoteTargetContext.Provider>
   );
 }

@@ -14,18 +14,23 @@
     "showAddress": false,
     "serviceAreas": [
       "Clinton Township, MI",
+      "Warren, MI",
       "Roseville, MI",
       "Fraser, MI",
-      "Warren, MI",
-      "Sterling Heights, MI",
       "Eastpointe, MI",
-      "Grosse Pointe, MI",
+      "Sterling Heights, MI",
       "St. Clair Shores, MI",
       "Mount Clemens, MI",
+      "Utica, MI",
       "Harper Woods, MI",
-      "Utica, MI"
+      "Grosse Pointe, MI"
     ],
-    "hours": [{ "days": "Monday – Sunday", "hours": "8 AM – 4 PM" }],
+    "hours": [
+      {
+        "days": "Monday – Sunday",
+        "hours": "8 AM – 4 PM"
+      }
+    ],
     "social": {
       "facebook": "",
       "instagram": "",
@@ -59,6 +64,15 @@
     "description": "",
     "ogImage": "/images/brand/og-paws-and-pickup.jpg",
     "locale": "en_US"
+  },
+  "season": {
+    "offseason": true,
+    "reopeningMonth": "March",
+    "reopeningYear": 2027,
+    "advanceBookingAvailable": true,
+    "announcement": "",
+    "announcementShort": "",
+    "ctaLabel": ""
   },
   "form": {
     "formspreeId": "xwlbeyzr"

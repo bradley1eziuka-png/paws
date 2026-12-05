@@ -5,78 +5,121 @@
 // customer/cleanup counts.
 // ───────────────────────────────────────────────────────────────────────────
 
+import {
+  BIWEEKLY_PHRASE,
+  money,
+  PRICING,
+  SPRING_EXAMPLE_PRICE,
+  WEEKLY_PHRASE,
+} from "@/lib/pricing";
+import { SEASON } from "@/lib/season";
+
+// Facts confirmed by the owner are used here; anything not confirmed (prices
+// for other services, insurance, sanitation methods, reviews, counts) is not.
+const WINTER_FAQ = SEASON.offseason
+  ? `Paws & Pickup closes during winter and resumes regular service in ${SEASON.reopeningMonth}. ${
+      SEASON.advanceBooking
+        ? "Advance bookings are accepted during the offseason, so you can request a free estimate now."
+        : "Contact us to ask about the schedule."
+    }`
+  : "Paws & Pickup closes during the winter months. Contact us to ask about current availability.";
+
+const SAME_DAY_FAQ = SEASON.offseason
+  ? `Same-day and emergency cleanups are unavailable during our winter closure. After regular service resumes in ${SEASON.reopeningMonth}, same-day service is available when our schedule allows, so it isn't guaranteed. It is not a 24-hour service.`
+  : "Same-day service is available when our schedule allows, so it isn't guaranteed. Call (313) 300-0810 during business hours to check availability for the day. It is not a 24-hour service.";
+
+const HOURS_FAQ = SEASON.offseason
+  ? "During our service season we're open Monday through Sunday, 8 AM to 4 PM. We're closed for winter right now, but you can still request a free estimate and we'll be in touch to talk about spring service."
+  : "We're open Monday through Sunday, 8 AM to 4 PM.";
+
 export const DEFAULT_CONTENT = {
   hero: {
     eyebrow: "Your Local Macomb County Pooper Scooper Service",
     headline: "Dog Poop Removal in Clinton Township & Macomb County, MI",
+    // The seasonal sentence ("Now accepting advance bookings…") is appended in
+    // site-config.ts from the season settings.
     subheadline:
-      "Love your dog, but hate cleaning up after them? Paws & Pickup keeps your yard cleaner with weekly dog poop pickup, flexible recurring service and one-time cleanups. Spend more time enjoying your backyard and leave the dirty work to us.",
+      "Enjoy a cleaner yard without the dirty work. Paws & Pickup provides affordable weekly dog poop pickup, flexible recurring service and one-time yard cleanups throughout Macomb County.",
   },
   about: {
     eyebrow: "About Paws & Pickup",
     title: "Meet Your Local Clinton Township Pooper Scooper",
-    body: "Paws & Pickup is a locally owned pet waste removal business founded by Denzel Banks in Clinton Township, Michigan. We help local dog owners take one more chore off their to-do list with flexible dog poop pickup and residential yard cleanup services.\n\nWhether you have one dog or several, need help catching up after a Michigan winter or want regular visits throughout the month, we'll help you find a service schedule that makes sense for your home.\n\nWe're based right here in Clinton Township and serve homeowners throughout Macomb County and surrounding communities.",
+    body: "Paws & Pickup is a locally owned and operated pet waste removal business founded by Denzel Banks in Clinton Township, Michigan. We help local dog owners enjoy their yards without having to keep up with one of the least pleasant chores of owning a dog.\n\nWhether you have one dog or several, need help catching up after a Michigan winter or want regular visits throughout the month, we'll help you find a service schedule that makes sense for your home.\n\nWe're based right here in Clinton Township and serve homeowners throughout Macomb County and surrounding communities.",
     badgeTitle: "Locally Owned",
     badgeText: "Founded by Denzel Banks",
   },
   faqs: [
     {
-      q: "How often should I schedule dog poop removal?",
-      a: "It depends on your yard and how many dogs you have. Weekly pickup is a practical starting point for many households, twice-weekly pickup suits busier yards or multiple dogs, and biweekly or monthly pickup works when you need less frequent help. Tell us about your household in the quote form and we'll help you choose.",
+      q: "How much does weekly dog poop removal cost?",
+      a: `Weekly recurring service starts at ${money(PRICING.weeklyOneDogMonthly)} per month for one dog. Each additional dog adds ${money(PRICING.weeklyAdditionalDogMonthly)} per month, and weekly service is billed monthly.`,
     },
     {
-      q: "Do you offer weekly pooper scooper service?",
-      a: "Yes. Weekly dog poop pickup is one of our recurring options, along with twice-weekly, biweekly and monthly service. See our recurring pet waste removal page for how the schedules compare.",
+      q: "How much does biweekly cleanup cost?",
+      a: `Biweekly cleanup starts at ${money(PRICING.biweeklyPerVisit)} per visit. Contact Paws & Pickup for a personalized estimate based on your household.`,
     },
     {
-      q: "Can I book a one-time cleanup?",
-      a: "Yes. One-time yard cleanups are available if you don't want ongoing service, and you can switch to a recurring schedule later if you'd like regular visits.",
+      q: "Do you offer free estimates?",
+      a: "Yes. Paws & Pickup provides free estimates to assess your yard and cleanup needs. Use the form on this page, call (313) 300-0810 or email paws2pickup@gmail.com.",
     },
     {
-      q: "Can you help if dog waste has accumulated over winter?",
-      a: "Yes. A one-time catch-up cleanup is a good fit when waste has built up, such as after a Michigan winter. Let us know roughly how long it's been and how large the yard is when you request a quote.",
+      q: "Do I have to sign a contract?",
+      a: "No. Recurring customers can cancel anytime without a long-term contract.",
     },
     {
-      q: "Do you clean yards with multiple dogs?",
-      a: "Yes. We work with single-dog and multi-dog households. Tell us how many dogs you have so we can suggest a pickup schedule that fits.",
+      q: "Do I need to be home for my estimate?",
+      a: "No. Customers do not need to be home for a yard estimate. Contact Paws & Pickup to coordinate access.",
     },
     {
-      q: "Which parts of my yard can you clean?",
-      a: "We clean front yards, backyards, side yards and other applicable outdoor areas of residential properties. Describe your property's layout in the quote form and we'll go over it with you.",
+      q: "How does the 50% discount work?",
+      a: "New customers on weekly service receive 50% off their first month if no initial spring cleanup is needed. If an initial spring cleanup is required, the discount applies to the second month.",
     },
     {
-      q: "How do I request a quote?",
-      a: "Fill out the quote form on this page, call us at (313) 300-0810 or email paws2pickup@gmail.com. Share your city or ZIP code, how many dogs you have and the service you're interested in.",
+      q: "How much does an initial spring cleanup cost?",
+      a: `When an initial spring cleanup is necessary, the charge is double the applicable regular price. For example, a one-dog household on weekly service at ${money(PRICING.weeklyOneDogMonthly)} per month would pay ${money(SPRING_EXAMPLE_PRICE)} for the initial cleanup. A free estimate determines whether this cleanup is required.`,
     },
     {
-      q: "What information should I provide when requesting a quote?",
-      a: "Your name, phone number, city or ZIP code, number of dogs and the service you want. Email is optional. In the details box, add anything useful, such as which areas of the yard need attention, how long it's been since the last cleanup or how often you'd like service.",
+      q: "Do you provide dog poop removal during winter?",
+      a: WINTER_FAQ,
+    },
+    {
+      q: "What happens to the collected dog waste?",
+      a: "Collected waste is normally placed in the customer's trash bin. Off-site removal is available for an additional fee.",
+    },
+    {
+      q: "Do you clean your equipment between yards?",
+      a: "Yes. Equipment is cleaned between uses.",
+    },
+    {
+      q: "Will I know when my yard has been cleaned?",
+      a: "Yes. Customers receive a text notification when Paws & Pickup arrives and when the cleanup is complete.",
     },
     {
       q: "Do you serve my city?",
-      a: "We're based in Clinton Township and serve Clinton Township, Roseville, Fraser, Warren, Sterling Heights, Eastpointe, Grosse Pointe, St. Clair Shores, Mount Clemens, Harper Woods and Utica. If you're nearby and don't see your city, call or send a quote request and we'll let you know.",
+      a: "We're based in Clinton Township and serve Clinton Township, Roseville, Fraser, Warren, Sterling Heights, Eastpointe, Grosse Pointe, St. Clair Shores, Mount Clemens, Harper Woods and Utica. If you're nearby and don't see your city, call or send a request and we'll let you know.",
     },
     {
       q: "Is same-day dog poop removal available?",
-      a: "Same-day service is available when our schedule allows, so it isn't guaranteed. Call (313) 300-0810 during business hours to check availability for the day. It is not a 24-hour service.",
+      a: SAME_DAY_FAQ,
     },
     {
       q: "What are your business hours?",
-      a: "We're open Monday through Sunday, 8 AM to 4 PM.",
+      a: HOURS_FAQ,
     },
   ],
   footerBlurb:
-    "Locally owned pet waste removal serving Clinton Township, Macomb County and surrounding communities. Recurring pickup and one-time yard cleanups, seven days a week.",
+    "Locally owned pet waste removal serving Clinton Township, Macomb County and surrounding communities. Recurring pickup and one-time yard cleanups, with free estimates and no contracts.",
   finalCta: {
     title: "Your Dog Does the Business. We'll Handle the Rest.",
-    body: "Ready to spend less time picking up after your dog? Request a personalized pet waste removal quote from your local Clinton Township pooper scooper service today.",
+    body: "Ready to spend less time picking up after your dog? Request a free estimate from your local Clinton Township pooper scooper service today.",
   },
   seo: {
     title: "Dog Poop Removal in Clinton Township, MI | Paws & Pickup",
-    description:
-      "Weekly dog poop pickup, recurring pet waste removal and one-time yard cleanups in Clinton Township and Macomb County, MI. Request a quote.",
+    description: `Weekly dog poop pickup from ${money(PRICING.weeklyOneDogMonthly)}/month in Clinton Township & Macomb County, MI. Free estimates, no contracts, cancel anytime.${SEASON.advanceBooking ? ` Advance booking requests open for ${SEASON.reopening}.` : ""}`,
   },
 } as const;
+
+// Re-exported so copy files can reference the confirmed phrases directly.
+export { BIWEEKLY_PHRASE, WEEKLY_PHRASE };
 
 // Photography: licensed stock images (Unsplash License) used as illustrative
 // placeholders — see docs/IMAGE-CREDITS.md. They are NOT photos of completed

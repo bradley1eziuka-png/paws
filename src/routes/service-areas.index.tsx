@@ -6,16 +6,19 @@ import { ServiceAreas } from "@/components/site/service-areas";
 import { FinalCta } from "@/components/site/final-cta";
 import { SectionHeading } from "@/components/site/section-heading";
 import { ctaButton } from "@/components/site/buttons";
-import { SERVICE_LIST } from "@/lib/services-data";
+import { SERVICE_LIST, SPRING_PATH } from "@/lib/services-data";
+import { CITY_PAGES } from "@/lib/cities";
+import { SEASON } from "@/lib/season";
+import { QuoteCta } from "@/components/site/quote-cta";
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/service-areas")({
+export const Route = createFileRoute("/service-areas/")({
   head: () =>
     pageHead({
       title: "Pet Waste Removal in Macomb County, MI | Paws & Pickup",
       description:
-        "Dog poop removal in Clinton Township, Warren, Sterling Heights, Roseville, Fraser, Utica and nearby Macomb County and Wayne County communities. Request a quote.",
+        "Dog poop removal in Clinton Township, Warren, Roseville, Fraser, Eastpointe, Sterling Heights and nearby Macomb and Wayne County communities. Free estimates.",
       path: "/service-areas",
       jsonLd: [breadcrumbJsonLd([{ name: "Service Areas", path: "/service-areas" }])],
     }),
@@ -35,10 +38,10 @@ function ServiceAreasPage() {
             description="Paws & Pickup is a locally owned pooper scooper service based in Clinton Township. We provide recurring dog poop pickup and one-time yard cleanups for homeowners across Macomb County and nearby communities."
           />
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="/#quote" className={ctaButton({ variant: "lime", size: "lg" })}>
-              Get My Quote
+            <QuoteCta source="areas-hero" variant="lime" size="lg">
+              Get My Free Estimate
               <ArrowRight className="size-4" />
-            </a>
+            </QuoteCta>
             <a
               href={BUSINESS_PHONE_TEL}
               className={ctaButton({ variant: "outlineLight", size: "lg" })}
@@ -66,18 +69,54 @@ function ServiceAreasPage() {
               and larger properties are welcome too.
             </p>
             <p>
-              Same-day cleanup is subject to scheduling availability throughout the service area.
-              Call {BUSINESS_PHONE} to check what's possible before counting on it.
+              {SEASON.offseason
+                ? `Paws & Pickup is closed for winter and resumes regular service in ${SEASON.reopeningMonth}. Advance booking inquiries are welcome, and same-day and emergency cleanups are unavailable until we reopen. After that, same-day cleanup is subject to scheduling availability, so call ${BUSINESS_PHONE} before counting on it.`
+                : `Same-day cleanup is subject to scheduling availability throughout the service area. Call ${BUSINESS_PHONE} to check what's possible before counting on it.`}
+            </p>
+            <p>
+              Need an after-winter cleanup? Our{" "}
+              <a href={SPRING_PATH} className="font-bold text-link underline underline-offset-4">
+                spring dog poop cleanup
+              </a>{" "}
+              page explains how it works and what it costs.
             </p>
             <p>
               Not sure whether your address is covered, or live in a neighboring community that
-              isn't listed? Call or send a quote request and we'll let you know.
+              isn't listed? Call or send a free estimate request and we'll let you know.
             </p>
           </div>
         </div>
       </section>
 
       <section className="section-pad bg-secondary">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <SectionHeading
+            eyebrow="Local Pages"
+            title="Dog Poop Removal by City"
+            description="Cities where Paws & Pickup currently has customers each have their own page with local details, pricing and a free estimate form."
+          />
+          <ul className="mt-10 grid gap-3 text-left sm:grid-cols-2 lg:grid-cols-3">
+            {CITY_PAGES.map((c) => (
+              <li key={c.slug}>
+                <a
+                  href={c.path}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-5 py-4 font-bold text-primary transition-colors hover:border-link/50"
+                >
+                  <span>
+                    {c.name}, MI
+                    <span className="block text-xs font-medium text-muted-foreground">
+                      {c.county}
+                    </span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-link" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section-pad bg-background">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <SectionHeading
             eyebrow="Our Services"

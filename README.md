@@ -46,3 +46,21 @@ field (`_gotcha`) blocks simple bots.
 5. Decide whether to show the street address publicly (`business.showAddress`). Default: hidden.
 6. Replace stock photos with real Paws & Pickup photos when available (`public/images/`).
 7. Run `npm run check`, `npm run typecheck`, `npm run lint`, `npm run build`.
+
+## Seasonal operations, pricing and city pages
+
+- **Offseason switch.** `site.config.json → season` controls the announcement bar, availability
+  notices, same-day wording, the form heading/success text and the winter-waste form field.
+  Set `"offseason": false` when regular service resumes: the bar and notices disappear, the
+  same-day page returns to its call-now CTA and opening hours reappear in structured data.
+  Nothing switches automatically by date. The switch does not change indexing, canonicals,
+  the sitemap or which pages exist. Text lives in `src/lib/season.ts`.
+- **Pricing.** Only owner-confirmed numbers live in `src/lib/pricing.ts` (weekly $100/month +
+  $10 per extra dog, biweekly $40/visit, spring cleanup = 2x regular price, 50% new-customer
+  offer). Everything else is a free estimate. Do not add other prices without confirmation.
+- **Pages (13 indexable):** home, service-areas hub, 5 service pages, `/services/spring-dog-poop-cleanup`
+  and `/service-areas/{warren,roseville,fraser,eastpointe,harper-woods}`. City content and its
+  sources live in `src/lib/cities.ts`; the sitemap script lists them explicitly.
+- **CTA tracking hooks.** Every estimate button carries `data-cta-source` (e.g. `hero-primary`,
+  `home-pricing-weekly`, `mobile-bar-estimate`) so GA4 can be added later without touching
+  components. No personal data is attached.

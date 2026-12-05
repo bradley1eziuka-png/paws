@@ -16,6 +16,8 @@ import {
   SITE_URL,
 } from "./site-config";
 import { IMAGES } from "./site-images";
+import { SEASON } from "./season";
+import type { CityPageData } from "./cities";
 import type { ServiceConfig } from "./services-data";
 
 const { business, seo } = siteConfig;
@@ -98,14 +100,19 @@ export function localBusinessJsonLd() {
     ...(SERVICE_AREAS.length > 0 && {
       areaServed: SERVICE_AREAS.map((name) => ({ "@type": "City", name })),
     }),
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: "08:00",
-        closes: "16:00",
-      },
-    ],
+    // Hours describe the service season. While the business is closed for
+    // winter they are omitted so structured data never implies it is open now,
+    // and no reopening date is invented. Re-appears when season.offseason is false.
+    ...(!SEASON.offseason && {
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          opens: "08:00",
+          closes: "16:00",
+        },
+      ],
+    }),
     ...(sameAs.length > 0 && { sameAs }),
   };
   return JSON.stringify(data);
@@ -123,6 +130,27 @@ export function serviceJsonLd(service: ServiceConfig) {
       : { "@type": "LocalBusiness", name: BUSINESS_NAME, telephone: BUSINESS_PHONE },
     areaServed: SERVICE_AREAS.map((name) => ({ "@type": "City", name })),
     ...(SITE_URL && { url: `${SITE_URL}${service.path}` }),
+  });
+}
+
+// Service for a city page. Same business entity as the rest of the site (no
+// per-city LocalBusiness, no physical office implied); areaServed is the city.
+export function cityServiceJsonLd(city: CityPageData) {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Dog Poop Removal in ${city.name}, MI`,
+    serviceType: "Pet waste removal",
+    description: city.metaDescription,
+    provider: BUSINESS_ID
+      ? { "@type": "LocalBusiness", "@id": BUSINESS_ID, name: BUSINESS_NAME }
+      : { "@type": "LocalBusiness", name: BUSINESS_NAME, telephone: BUSINESS_PHONE },
+    areaServed: {
+      "@type": "City",
+      name: `${city.name}, MI`,
+      containedInPlace: { "@type": "AdministrativeArea", name: `${city.county}, MI` },
+    },
+    ...(SITE_URL && { url: `${SITE_URL}${city.path}` }),
   });
 }
 
