@@ -47,10 +47,16 @@ function walk(dir, out = []) {
   }
   return out;
 }
+// Star-rating wording is allowed only where genuine, owner-supplied Google
+// reviews are rendered (the stars' accessible label); anywhere else it would be
+// an unverified rating claim.
+const STAR_RATING = /\bfive.star|\b5.star/i;
+const STAR_RATING_ALLOWED = new Set(["src/components/site/review-carousel.tsx"]);
 for (const file of [...walk(join(root, "src")), ...walk(join(root, "public"))]) {
   if (/\.(png|jpe?g|webp|ico|gen\.ts)$/i.test(file)) continue;
   const text = readFileSync(file, "utf8");
   for (const re of FORBIDDEN) {
+    if (re.source === STAR_RATING.source && STAR_RATING_ALLOWED.has(relative(root, file))) continue;
     const m = text.match(re);
     if (m) problems.push(`${relative(root, file)} matches ${re} ("${m[0]}")`);
   }

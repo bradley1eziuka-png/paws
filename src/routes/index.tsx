@@ -7,6 +7,7 @@ import { PromoSection } from "@/components/site/promo-section";
 import { Services } from "@/components/site/services";
 import { WhyChooseUs } from "@/components/site/why-choose-us";
 import { Process } from "@/components/site/process";
+import { ReviewsSection } from "@/components/site/reviews-section";
 import { Trust } from "@/components/site/trust";
 import { ServiceAreas } from "@/components/site/service-areas";
 import { Faq } from "@/components/site/faq";
@@ -41,6 +42,7 @@ function Index() {
       <Services />
       <PricingSection source="home-pricing" offerHref="#offer" />
       <WhyChooseUs />
+      <ReviewsSection source="home-reviews" />
       <Trust />
       <Process />
       <ServiceAreas compact />
