@@ -49,11 +49,21 @@ export function GoogleG({ className }: { className?: string }) {
   );
 }
 
-export function Stars({ rating = 5, className }: { rating?: number; className?: string }) {
+export function Stars({
+  rating = 5,
+  className,
+  decorative = false,
+}: {
+  rating?: number;
+  className?: string;
+  /** Hide from assistive tech (use when adjacent text already says what this is). */
+  decorative?: boolean;
+}) {
   return (
     <span
-      role="img"
-      aria-label={`${rating} out of 5 stars`}
+      {...(decorative
+        ? { "aria-hidden": true }
+        : { role: "img", "aria-label": `${rating} out of 5 stars` })}
       className={cn("inline-flex gap-0.5", className)}
     >
       {Array.from({ length: 5 }, (_, i) => (

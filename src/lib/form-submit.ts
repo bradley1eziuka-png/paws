@@ -5,6 +5,7 @@
 // answers 2xx — never simulated.
 // ───────────────────────────────────────────────────────────────────────────
 import { siteConfig } from "@/config";
+import { getAttribution } from "./attribution";
 import { SEASON } from "./season";
 import { SPRING_OPTION } from "./services-data";
 
@@ -29,23 +30,9 @@ const FORMSPREE_URL = /^[A-Za-z0-9_-]+$/.test(formspreeId)
 
 export const FORM_SUBJECT = "New Website Inquiry — Paws & Pickup";
 
-const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
-
-// Campaign parameters already in the URL, if any. Nothing else is read: no
-// cookies, no fingerprinting, no personal data goes to analytics.
-function utmParams() {
-  if (typeof window === "undefined") return {};
-  const q = new URLSearchParams(window.location.search);
-  const out: Record<string, string> = {};
-  for (const k of UTM_KEYS) {
-    const v = q.get(k)?.trim().slice(0, 100);
-    if (v) out[k] = v;
-  }
-  return out;
-}
-
 export async function submitQuote(values: QuoteValues, honeypot: string): Promise<SubmitResult> {
   if (honeypot) return { status: "error" }; // bot filled the hidden field
+  const attribution = getAttribution();
   if (!FORMSPREE_URL) return { status: "error" };
 
   try {
@@ -64,12 +51,15 @@ export async function submitQuote(values: QuoteValues, honeypot: string): Promis
         ...(values.winterWaste && { accumulated_winter_waste: values.winterWaste }),
         additional_details: values.details.trim(),
         // Lead attribution (non-sensitive).
-        landing_page_path: typeof window !== "undefined" ? window.location.pathname : "",
-        page_url: typeof window !== "undefined" ? window.location.href : "",
+        // First page of this session (falls back to the current page).
+        landing_page_path: attribution.landing,
+        // Origin + path only: the raw URL could carry unrecognised query params.
+        page_url:
+          typeof window !== "undefined" ? window.location.origin + window.location.pathname : "",
         // Every inquiry sent while closed for winter is an advance-booking inquiry.
         advance_booking_interest:
           SEASON.advanceBooking || values.service === SPRING_OPTION ? "Yes" : "No",
-        ...utmParams(),
+        ...attribution.utm,
       }),
     });
     return res.ok ? { status: "success" } : { status: "error" };

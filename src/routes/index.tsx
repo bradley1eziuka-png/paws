@@ -40,9 +40,9 @@ function Index() {
       <Hero />
       <PromoSection source="home-promo" />
       <Services />
+      <ReviewsSection source="home-reviews" />
       <PricingSection source="home-pricing" offerHref="#offer" />
       <WhyChooseUs />
-      <ReviewsSection source="home-reviews" />
       <Trust />
       <Process />
       <ServiceAreas compact />

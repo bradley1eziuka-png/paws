@@ -74,3 +74,14 @@ export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps?cid=3657779941570
 
 // Owner-supplied "write a review" short link.
 export const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CXsh3CN6C8MyEBM/review";
+
+// Overall Google rating shown in the hero badge. Read from the business's
+// Google Maps listing (every review is the top rating). It is typed in by
+// hand and does not sync, so RE-CHECK IT whenever a review is added; if it can
+// no longer be verified, hero badge falls back to "Read Our Google Reviews"
+// (set GOOGLE_RATING to null). The review COUNT is deliberately never shown.
+// `npm run check` reminds you when `verifiedOn` is more than 90 days old.
+export const GOOGLE_RATING: { value: string; verifiedOn: string } | null = {
+  value: "5.0",
+  verifiedOn: "2026-12-12",
+};

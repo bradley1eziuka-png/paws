@@ -54,10 +54,8 @@ export const SEASON = {
       ? `Regular service resumes in ${monthOrSpring}. Advance booking inquiries are welcome.`
       : `Closed for winter. Regular service resumes in ${monthOrSpring}.`
     : "",
-  /** Appended to the homepage hero description. */
-  heroLead: advanceBooking
-    ? ` Request your free estimate today and get ahead of the ${reopening} season.`
-    : " Request your free estimate today.",
+  /** Separate line under the hero description (offseason advance booking only). */
+  heroNote: advanceBooking ? `Now accepting advance booking requests for ${reopening}.` : "",
   /** Hero "At a Glance" seasonal line (offseason only). */
   glanceTitle: `Spring Service Begins in ${monthOrSpring}`,
   glanceNote: advanceBooking

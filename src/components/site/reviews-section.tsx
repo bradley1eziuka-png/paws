@@ -11,7 +11,7 @@ import { SectionHeading } from "./section-heading";
 // Review / AggregateRating schema, no widget, no API calls.
 export function ReviewsSection({ source = "reviews" }: { source?: string }) {
   return (
-    <section id="reviews" className="section-pad scroll-mt-24 bg-secondary">
+    <section id="reviews" className="section-pad scroll-mt-24 border-b border-border bg-secondary">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Google Reviews"

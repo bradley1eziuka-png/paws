@@ -42,12 +42,7 @@ function withDefaults<T extends Record<string, string>>(
 
 export const COPY = {
   hero: (() => {
-    const hero = withDefaults(DEFAULT_CONTENT.hero, content.hero);
-    // The seasonal sentence only extends the default description; a custom
-    // subheadline in site.config.json is used exactly as written.
-    return content.hero.subheadline
-      ? hero
-      : { ...hero, subheadline: hero.subheadline + SEASON.heroLead };
+    return withDefaults(DEFAULT_CONTENT.hero, content.hero);
   })(),
   about: withDefaults(DEFAULT_CONTENT.about, content.about),
   faqs: content.faqs && content.faqs.length > 0 ? content.faqs : DEFAULT_CONTENT.faqs,

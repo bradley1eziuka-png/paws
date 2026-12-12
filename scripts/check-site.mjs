@@ -33,6 +33,9 @@ const FORBIDDEN = [
   /\byear-round\b/i,
   /\bfive.star|\b5.star/i,
   /\bguaranteed (?:results|ranking)/i,
+  // Numeric Google rating or review-count claims (e.g. "4.9 rating", "10 reviews").
+  // They go stale and must be independently verified, so none are published.
+  /\b[0-5]\.\d\s*(?:\/\s*5|stars?\b|rating)|\b(?:rated|rating(?: of)?)\s*[0-5](?:\.\d)?\b|\b\d+\+?\s+(?:google\s+|customer\s+|verified\s+)?reviews\b/i,
   /formspree\.io\/f\/[A-Za-z0-9]+/,
   /leadconnectorhq\.com/i,
 ];
@@ -50,16 +53,34 @@ function walk(dir, out = []) {
 // Star-rating wording is allowed only where genuine, owner-supplied Google
 // reviews are rendered (the stars' accessible label); anywhere else it would be
 // an unverified rating claim.
+// A numeric Google rating ("5.0 on Google") may only be built from
+// GOOGLE_RATING in src/lib/reviews.ts, never typed into components or copy.
+const GOOGLE_RATING_CLAIM = /\b[0-5]\.\d\s+(?:out of 5\s+)?on google\b/i;
+const GOOGLE_RATING_ALLOWED = new Set(["src/lib/reviews.ts"]);
 const STAR_RATING = /\bfive.star|\b5.star/i;
 const STAR_RATING_ALLOWED = new Set(["src/components/site/review-carousel.tsx"]);
 for (const file of [...walk(join(root, "src")), ...walk(join(root, "public"))]) {
   if (/\.(png|jpe?g|webp|ico|gen\.ts)$/i.test(file)) continue;
   const text = readFileSync(file, "utf8");
+  if (GOOGLE_RATING_CLAIM.test(text) && !GOOGLE_RATING_ALLOWED.has(relative(root, file)))
+    problems.push(`${relative(root, file)} hard-codes a Google rating; use GOOGLE_RATING`);
   for (const re of FORBIDDEN) {
     if (re.source === STAR_RATING.source && STAR_RATING_ALLOWED.has(relative(root, file))) continue;
     const m = text.match(re);
     if (m) problems.push(`${relative(root, file)} matches ${re} ("${m[0]}")`);
   }
+}
+
+const reviewsSrc = readFileSync(join(root, "src/lib/reviews.ts"), "utf8");
+const verified = reviewsSrc.match(
+  /GOOGLE_RATING[^=]*=\s*\{[^}]*verifiedOn:\s*"(\d{4}-\d{2}-\d{2})"/,
+);
+if (verified) {
+  const days = (Date.now() - Date.parse(verified[1])) / 86_400_000;
+  if (days > 90)
+    notes.push(
+      `Google rating in the hero was last verified ${verified[1]}; re-check it (src/lib/reviews.ts)`,
+    );
 }
 
 for (const n of notes) console.log(`  note: ${n}`);

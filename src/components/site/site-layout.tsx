@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Phone } from "lucide-react";
 
+import { captureAttribution } from "@/lib/attribution";
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { ctaButton } from "./buttons";
@@ -91,6 +92,8 @@ export function SiteLayout({
   children: ReactNode;
   formOnPage?: boolean;
 }) {
+  // Remember recognised utm_* parameters and the landing page for this session.
+  useEffect(() => captureAttribution(), []);
   return (
     <QuoteTargetContext.Provider value={formOnPage ? "#quote" : "/#quote"}>
       <div className="relative overflow-x-hidden pb-[4.5rem] lg:pb-0">
