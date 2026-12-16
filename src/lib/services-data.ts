@@ -18,7 +18,13 @@
 
 import { siteConfig, type ServiceKey } from "@/config";
 import { IMAGES } from "./site-images";
-import { money, PRICING, SPRING_EXAMPLE_PRICE } from "./pricing";
+import {
+  ADDITIONAL_DOG_SUMMARY,
+  money,
+  PRICING,
+  RECURRING_PRICE_SUMMARY,
+  SPRING_EXAMPLE_PRICE,
+} from "./pricing";
 import { SEASON } from "./season";
 
 export const SPRING_PATH = "/services/spring-dog-poop-cleanup";
@@ -99,18 +105,18 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     title: "Recurring Dog Poop Pickup",
     h1: "Weekly & Recurring Dog Poop Pickup in Macomb County, MI",
     eyebrow: "Weekly · Twice-Weekly · Biweekly · Monthly",
-    shortDescription: `Weekly dog poop pickup starting at ${money(PRICING.weeklyOneDogMonthly)}/month, plus biweekly, twice-weekly and monthly options for Macomb County homes. Free estimates, no contracts.`,
-    metaTitle: "Weekly Dog Poop Pickup in Macomb County | Paws & Pickup",
-    metaDescription: `Weekly dog poop pickup starting at ${money(PRICING.weeklyOneDogMonthly)}/month in Macomb County and Clinton Township. Biweekly from ${money(PRICING.biweeklyPerVisit)}/visit. Free estimates, no contracts.`,
+    shortDescription: `Weekly dog poop pickup from ${money(PRICING.weeklyOneDogMonthly)}/month, biweekly from ${money(PRICING.biweeklyPerVisit)}/visit and monthly from ${money(PRICING.monthlyPerVisit)}/visit for Macomb County homes. Free estimates, no contracts.`,
+    metaTitle: "Weekly, Biweekly & Monthly Dog Poop Pickup | Paws & Pickup",
+    metaDescription: `Weekly dog poop pickup from ${money(PRICING.weeklyOneDogMonthly)}/month in Macomb County and Clinton Township. Biweekly from ${money(PRICING.biweeklyPerVisit)}/visit, monthly from ${money(PRICING.monthlyPerVisit)}/visit. Free estimates.`,
     ctaLabel: "Get My Free Recurring Estimate",
     primaryCta: "quote",
     explanation: {
       title: "Recurring Pet Waste Removal on a Schedule That Fits",
-      body: "Dog waste adds up quickly, and cleaning it up is rarely anyone's favorite weekend chore. With recurring service, Paws & Pickup visits on the schedule you choose, so your yard stays ready for kids, pets and backyard plans without it sitting on your to-do list.\n\nThere are no long-term contracts, and recurring customers can cancel anytime. If you're not sure which frequency to pick, you don't have to guess. Tell us about your yard and how many dogs you have, and we'll help you choose a schedule.",
+      body: `Dog waste adds up quickly, and cleaning it up is rarely anyone's favorite weekend chore. With recurring service, Paws & Pickup visits on the schedule you choose, so your yard stays ready for kids, pets and backyard plans without it sitting on your to-do list.\n\nMonthly dog poop removal. Keep your yard cleaner with professional pet waste removal once a month. Our monthly pooper scooper service is a flexible option for dog owners who need occasional help maintaining their outdoor spaces without committing to more frequent visits. Monthly service starts at ${money(PRICING.monthlyPerVisit)} per visit for one dog, with an additional ${money(PRICING.monthlyAdditionalDogPerVisit)} per visit for each additional dog.\n\nThere are no long-term contracts, and recurring customers can cancel anytime. If you're not sure which frequency to pick, you don't have to guess. Tell us about your yard and how many dogs you have, and we'll help you choose a schedule.`,
     },
     highlights: [
-      "Weekly and biweekly pickup",
-      "Twice-weekly and monthly options",
+      "Weekly, biweekly and monthly pickup",
+      "Twice-weekly service by estimate",
       "Free estimates",
       "No contracts, cancel anytime",
       "Single-dog and multi-dog households",
@@ -136,7 +142,7 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
         },
         {
           title: "Monthly Pickup",
-          body: "Occasional help for lighter cleanup needs.",
+          body: `Monthly dog poop removal is a flexible option for owners who need occasional help maintaining their outdoor spaces without committing to more frequent visits. It starts at ${money(PRICING.monthlyPerVisit)} per visit for one dog.`,
         },
         {
           title: "Starting With a Spring Cleanup",
@@ -198,7 +204,11 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
       },
       {
         q: "How much does biweekly pickup cost?",
-        a: `Biweekly cleanup starts at ${money(PRICING.biweeklyPerVisit)} per visit. Contact Paws & Pickup for a personalized estimate based on your household.`,
+        a: `Biweekly cleanup starts at ${money(PRICING.biweeklyPerVisit)} per visit for one dog, and each additional dog adds ${money(PRICING.biweeklyAdditionalDogPerVisit)} per visit.`,
+      },
+      {
+        q: "How much does monthly dog poop removal cost?",
+        a: `Monthly dog poop removal starts at ${money(PRICING.monthlyPerVisit)} per visit for one dog, and each additional dog adds ${money(PRICING.monthlyAdditionalDogPerVisit)} per visit. It's a flexible option if you need occasional help without committing to more frequent visits.`,
       },
       {
         q: "Do I have to sign a contract?",
@@ -206,7 +216,7 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
       },
       {
         q: "Which recurring schedules are available?",
-        a: "We offer weekly, twice-weekly, biweekly and monthly pet waste removal. Weekly and biweekly pricing is listed above; twice-weekly and monthly service are quoted in a free estimate.",
+        a: `We offer weekly, twice-weekly, biweekly and monthly pet waste removal. ${RECURRING_PRICE_SUMMARY} Twice-weekly service is quoted in a free estimate.`,
       },
       {
         q: "How do I choose between weekly and twice-weekly pickup?",
@@ -218,7 +228,7 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
       },
       {
         q: "How does the new-customer discount work?",
-        a: "New customers on weekly service receive 50% off their first month if no initial spring cleanup is needed. If an initial spring cleanup is required, the discount applies to the second month.",
+        a: "New customers on weekly service receive 50% off their first month if no initial spring cleanup is needed. If an initial spring cleanup is required, the discount applies to the second month. The offer applies to weekly service only, not biweekly or monthly service.",
       },
       {
         q: "Can I change my schedule later?",
@@ -645,11 +655,11 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
     primaryCta: "quote",
     explanation: {
       title: "More Dogs, More to Keep Up With",
-      body: `More dogs means more waste, and a yard can get away from you fast. Households with two, three or more dogs often look at more frequent visits so the yard stays comfortable to use.\n\nTell us how many dogs you have (the estimate form offers 1, 2, 3 or 4 or more) and we'll help you find a schedule that makes sense for your home.\n\nFor weekly service, pricing starts at ${money(PRICING.weeklyOneDogMonthly)} per month for one dog, and each additional dog adds ${money(PRICING.weeklyAdditionalDogMonthly)} per month. Other schedules are quoted through a free estimate.`,
+      body: `More dogs means more waste, and a yard can get away from you fast. Households with two, three or more dogs often look at more frequent visits so the yard stays comfortable to use.\n\nTell us how many dogs you have (the estimate form offers 1, 2, 3 or 4 or more) and we'll help you find a schedule that makes sense for your home.\n\nFor weekly service, pricing starts at ${money(PRICING.weeklyOneDogMonthly)} per month for one dog, and each additional dog adds ${money(PRICING.weeklyAdditionalDogMonthly)} per month. Biweekly and monthly service add ${money(PRICING.biweeklyAdditionalDogPerVisit)} per visit for each additional dog.`,
     },
     highlights: [
       "Households with 2, 3 or 4+ dogs",
-      "Weekly pricing that adds just $10/month per extra dog",
+      "Just $10 more per extra dog on weekly, biweekly or monthly service",
       "Twice-weekly and weekly schedules available",
       "Free personalized estimates",
       "No contracts, cancel anytime",
@@ -735,7 +745,7 @@ const BASE_SERVICES: Record<ServiceKey, Omit<ServiceConfig, "key">> = {
       },
       {
         q: "How much does weekly service cost for more than one dog?",
-        a: `Weekly service is ${money(PRICING.weeklyOneDogMonthly)} per month for one dog, ${money(PRICING.weeklyOneDogMonthly + PRICING.weeklyAdditionalDogMonthly)} for two, ${money(PRICING.weeklyOneDogMonthly + 2 * PRICING.weeklyAdditionalDogMonthly)} for three and ${money(PRICING.weeklyOneDogMonthly + 3 * PRICING.weeklyAdditionalDogMonthly)} for four. Each additional dog adds ${money(PRICING.weeklyAdditionalDogMonthly)} per month. These prices apply to weekly service only; other schedules are quoted in a free estimate.`,
+        a: `Weekly service is ${money(PRICING.weeklyOneDogMonthly)} per month for one dog, ${money(PRICING.weeklyOneDogMonthly + PRICING.weeklyAdditionalDogMonthly)} for two, ${money(PRICING.weeklyOneDogMonthly + 2 * PRICING.weeklyAdditionalDogMonthly)} for three and ${money(PRICING.weeklyOneDogMonthly + 3 * PRICING.weeklyAdditionalDogMonthly)} for four. ${ADDITIONAL_DOG_SUMMARY} Twice-weekly service is quoted in a free estimate.`,
       },
       {
         q: "How often should I schedule pickup with several dogs?",
@@ -862,6 +872,7 @@ export const SERVICE_FORM_OPTIONS = [
 export const SERVICE_PARAMS: Record<string, string> = {
   weekly: "Weekly pickup",
   biweekly: "Biweekly pickup",
+  monthly: "Monthly pickup",
   onetime: "One-time cleanup",
   spring: SPRING_OPTION,
   sameday: "Same-day or emergency cleanup",

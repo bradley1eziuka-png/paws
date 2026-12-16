@@ -1,7 +1,15 @@
 import { Check, Info } from "lucide-react";
 
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
-import { money, PRICING, SPRING_EXAMPLE_PRICE, WEEKLY_LADDER } from "@/lib/pricing";
+import {
+  ADDITIONAL_DOG_SUMMARY,
+  BIWEEKLY_LADDER,
+  MONTHLY_LADDER,
+  money,
+  PRICING,
+  SPRING_EXAMPLE_PRICE,
+  WEEKLY_LADDER,
+} from "@/lib/pricing";
 import { SPRING_PATH } from "@/lib/services-data";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
@@ -18,6 +26,9 @@ type Card = {
   cta: string;
   service: string;
   featured?: boolean;
+  /** Price by number of dogs, shown as a compact row. */
+  ladder?: { dogs: number; price: number }[];
+  ladderLabel?: string;
 };
 
 const CARDS: Card[] = [
@@ -39,6 +50,8 @@ const CARDS: Card[] = [
     cta: "Get My Weekly Service Estimate",
     service: "Weekly pickup",
     featured: true,
+    ladder: WEEKLY_LADDER,
+    ladderLabel: "Weekly price per month by number of dogs",
   },
   {
     key: "biweekly",
@@ -46,30 +59,35 @@ const CARDS: Card[] = [
     price: money(PRICING.biweeklyPerVisit),
     unit: "/visit",
     lead: "Starting at",
-    support: "Starting price for cleanup every other week.",
+    support: `Starting price for one dog. Each additional dog is ${money(PRICING.biweeklyAdditionalDogPerVisit)}/visit.`,
     features: [
-      "Flexible recurring service",
+      "Cleanup every other week",
       "Equipment cleaned between uses",
       "Arrival and completion text notifications",
       "No contracts",
     ],
     cta: "Get My Biweekly Estimate",
     service: "Biweekly pickup",
+    ladder: BIWEEKLY_LADDER,
+    ladderLabel: "Biweekly price per visit by number of dogs",
   },
   {
-    key: "custom",
-    title: "Custom Cleanup Services",
-    price: "Free Estimate",
-    support:
-      "Twice-weekly service, monthly service, one-time cleanups and larger cleanup projects are available through a personalized estimate.",
+    key: "monthly",
+    title: "Monthly Cleanup",
+    price: money(PRICING.monthlyPerVisit),
+    unit: "/visit",
+    lead: "Starting at",
+    support: `Starting price for one dog. Each additional dog is ${money(PRICING.monthlyAdditionalDogPerVisit)}/visit.`,
     features: [
-      "Twice-weekly and monthly pickup",
-      "One-time and spring cleanups",
-      "Larger yards and multi-dog households",
-      "Priced after we assess your yard",
+      "Monthly dog poop removal",
+      "Flexible, occasional help",
+      "Arrival and completion text notifications",
+      "No contracts",
     ],
-    cta: "Request My Free Estimate",
-    service: "Other / Not sure",
+    cta: "Get My Monthly Estimate",
+    service: "Monthly pickup",
+    ladder: MONTHLY_LADDER,
+    ladderLabel: "Monthly price per visit by number of dogs",
   },
 ];
 
@@ -129,12 +147,12 @@ export function PricingSection({
                 {card.support}
               </p>
 
-              {card.key === "weekly" && (
+              {card.ladder && (
                 <dl
-                  aria-label="Weekly price by number of dogs"
+                  aria-label={card.ladderLabel}
                   className="mt-4 grid grid-cols-4 gap-1 rounded-xl bg-secondary p-2 text-center"
                 >
-                  {WEEKLY_LADDER.map((row) => (
+                  {card.ladder.map((row) => (
                     <div key={row.dogs} className="py-1">
                       <dt className="text-[0.65rem] font-bold uppercase tracking-wide text-muted-foreground">
                         {row.dogs} {row.dogs === 1 ? "dog" : "dogs"}
@@ -169,7 +187,28 @@ export function PricingSection({
           ))}
         </div>
 
-        <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-border bg-card p-6">
+        <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-border bg-card p-6 text-center sm:flex-row sm:text-left">
+          <div className="flex-1">
+            <h3 className="font-display text-base font-extrabold tracking-tight text-primary">
+              Need Something Else?
+            </h3>
+            <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">
+              Twice-weekly service, one-time cleanups, spring cleanups and larger projects are
+              available through a personalized free estimate.
+            </p>
+          </div>
+          <QuoteCta
+            source={`${source}-custom`}
+            service="Other / Not sure"
+            variant="solid"
+            size="md"
+            className="w-full shrink-0 text-center sm:w-auto"
+          >
+            Request My Free Estimate
+          </QuoteCta>
+        </div>
+
+        <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-border bg-card p-6">
           <h3 className="flex items-center gap-2 font-display text-base font-extrabold tracking-tight text-primary">
             <Info className="size-4.5 text-link" aria-hidden />
             Good to Know About Pricing
@@ -192,8 +231,9 @@ export function PricingSection({
               additional fee.
             </li>
             <li>
-              <strong className="text-foreground">Weekly pricing.</strong> The per-dog prices above
-              apply to weekly service. Biweekly and other schedules are confirmed in your free
+              <strong className="text-foreground">How pricing works.</strong> Weekly pricing is
+              billed monthly; biweekly and monthly pricing is charged per visit.{" "}
+              {ADDITIONAL_DOG_SUMMARY} Twice-weekly and one-time service is priced in your free
               estimate.
             </li>
             <li>
@@ -201,7 +241,8 @@ export function PricingSection({
               <a href={offerHref} className="font-bold text-link underline underline-offset-4">
                 Promotional terms apply
               </a>{" "}
-              to the 50% off one month of weekly pickup offer.
+              to the 50% off one month of weekly pickup offer, which is for new weekly customers
+              only.
             </li>
           </ul>
           <p className="mt-5 text-sm text-muted-foreground">

@@ -11,7 +11,7 @@
 // from the same components as the rest of the site. What differs per city is
 // the introduction, the local notes, the FAQs and the page metadata.
 // ───────────────────────────────────────────────────────────────────────────
-import { money, PRICING } from "./pricing";
+import { ADDITIONAL_DOG_SUMMARY, money, PRICING, RECURRING_PRICE_SUMMARY } from "./pricing";
 import { SEASON } from "./season";
 import { IMAGES } from "./site-images";
 import { IMAGE_ALTS } from "./services-data";
@@ -34,14 +34,14 @@ export interface CityPageData {
 }
 
 const weekly = `${money(PRICING.weeklyOneDogMonthly)} per month for one dog`;
-const priceLine = `Weekly pickup starts at ${weekly}, with each additional dog adding ${money(PRICING.weeklyAdditionalDogMonthly)} per month. Biweekly cleanup starts at ${money(PRICING.biweeklyPerVisit)} per visit. Other services are quoted through a free estimate.`;
+const priceLine = `Weekly pickup starts at ${weekly}, with each additional dog adding ${money(PRICING.weeklyAdditionalDogMonthly)} per month. Biweekly cleanup starts at ${money(PRICING.biweeklyPerVisit)} per visit and monthly cleanup at ${money(PRICING.monthlyPerVisit)} per visit, with each additional dog adding ${money(PRICING.biweeklyAdditionalDogPerVisit)} per visit. Other services are quoted through a free estimate.`;
 
 const springWhen = SEASON.offseason
   ? `Paws & Pickup is closed for winter and resumes regular service in ${SEASON.reopeningMonth}. Advance booking inquiries are welcome, so you can request a free estimate now and discuss spring service.`
   : "Request a free estimate and we'll be in touch to talk through timing.";
 
 const desc = (city: string) =>
-  `Dog poop removal in ${city}, MI: weekly pickup from ${money(PRICING.weeklyOneDogMonthly)}/month, biweekly from ${money(PRICING.biweeklyPerVisit)}/visit, plus one-time and spring cleanups. Free estimates, no contracts.`;
+  `Dog poop removal in ${city}, MI: weekly pickup from ${money(PRICING.weeklyOneDogMonthly)}/month, biweekly from ${money(PRICING.biweeklyPerVisit)}/visit, monthly from ${money(PRICING.monthlyPerVisit)}/visit, plus one-time and spring cleanups. Free estimates, no contracts.`;
 
 export const CITY_PAGES: CityPageData[] = [
   {
@@ -54,7 +54,7 @@ export const CITY_PAGES: CityPageData[] = [
     h1: "Professional Dog Poop Removal in Warren, MI",
     eyebrow: "Warren · Macomb County",
     heroDescription:
-      "Warren homeowners can hand the yard cleanup to a local pooper scooper service. Paws & Pickup offers weekly and biweekly dog poop pickup, one-time cleanups and spring cleanups after winter, with free estimates and no contracts.",
+      "Warren homeowners can hand the yard cleanup to a local pooper scooper service. Paws & Pickup offers weekly, biweekly and monthly dog poop pickup, one-time cleanups and spring cleanups after winter, with free estimates and no contracts.",
     image: IMAGES.brickHome,
     imageAlt: IMAGE_ALTS.brickHome,
     intro: [
@@ -100,7 +100,7 @@ export const CITY_PAGES: CityPageData[] = [
       },
       {
         q: "Is Paws & Pickup a local Roseville-area business?",
-        a: "We're locally owned and operated and based in Clinton Township, and we serve Roseville. Recurring service is available weekly, biweekly, twice-weekly and monthly.",
+        a: "We're locally owned and operated and based in Clinton Township, and we serve Roseville. Recurring service is available weekly, biweekly, monthly and twice-weekly.",
       },
       {
         q: "What does one-time or spring cleanup cost in Roseville?",
@@ -118,12 +118,12 @@ export const CITY_PAGES: CityPageData[] = [
     h1: "Local Dog Poop Removal in Fraser, MI",
     eyebrow: "Fraser · Macomb County",
     heroDescription:
-      "Paws & Pickup, based in Clinton Township, offers weekly and biweekly dog poop pickup and one-time and spring cleanups for Fraser homes, with free estimates and no contracts.",
+      "Paws & Pickup, based in Clinton Township, offers weekly, biweekly and monthly dog poop pickup and one-time and spring cleanups for Fraser homes, with free estimates and no contracts.",
     image: IMAGES.neighborhood,
     imageAlt: IMAGE_ALTS.neighborhood,
     intro: [
       "Fraser is one of the Macomb County communities where Paws & Pickup currently has customers. Recurring service is how most households keep the yard from becoming a weekend project.",
-      "If you aren't sure whether you need weekly or biweekly visits, describe your yard and your dogs in the estimate form and we'll talk it through.",
+      "If you aren't sure whether you need weekly, biweekly or monthly visits, describe your yard and your dogs in the estimate form and we'll talk it through.",
     ],
     faqs: [
       {
@@ -155,7 +155,7 @@ export const CITY_PAGES: CityPageData[] = [
     imageAlt: IMAGE_ALTS.goldendoodle,
     intro: [
       "Eastpointe is one of the Macomb County communities where Paws & Pickup currently has customers. Our service is built for ordinary residential yards: front yards, backyards, side yards and other outdoor areas where dogs spend their time.",
-      `If you have more than one dog, weekly pricing is simple: it starts at ${money(PRICING.weeklyOneDogMonthly)} per month for one dog and adds ${money(PRICING.weeklyAdditionalDogMonthly)} per month for each additional dog. Other schedules are quoted in a free estimate.`,
+      `If you have more than one dog, pricing is simple. ${RECURRING_PRICE_SUMMARY} ${ADDITIONAL_DOG_SUMMARY}`,
     ],
     faqs: [
       {
@@ -164,7 +164,7 @@ export const CITY_PAGES: CityPageData[] = [
       },
       {
         q: "What does it cost to add a second or third dog in Eastpointe?",
-        a: `On weekly service, each additional dog adds ${money(PRICING.weeklyAdditionalDogMonthly)} per month: ${money(PRICING.weeklyOneDogMonthly)} for one dog, ${money(PRICING.weeklyOneDogMonthly + PRICING.weeklyAdditionalDogMonthly)} for two and ${money(PRICING.weeklyOneDogMonthly + 2 * PRICING.weeklyAdditionalDogMonthly)} for three. Those prices apply to weekly service only.`,
+        a: `On weekly service, each additional dog adds ${money(PRICING.weeklyAdditionalDogMonthly)} per month: ${money(PRICING.weeklyOneDogMonthly)} for one dog, ${money(PRICING.weeklyOneDogMonthly + PRICING.weeklyAdditionalDogMonthly)} for two and ${money(PRICING.weeklyOneDogMonthly + 2 * PRICING.weeklyAdditionalDogMonthly)} for three. On biweekly and monthly service, each additional dog adds ${money(PRICING.biweeklyAdditionalDogPerVisit)} per visit.`,
       },
       {
         q: "Can I request spring service for my Eastpointe yard now?",
@@ -182,7 +182,7 @@ export const CITY_PAGES: CityPageData[] = [
     h1: "Dog Poop Removal & Yard Cleanup in Harper Woods, MI",
     eyebrow: "Harper Woods · Wayne County",
     heroDescription:
-      "Paws & Pickup is based in Macomb County and also serves Harper Woods in Wayne County. We offer weekly and biweekly dog poop pickup, one-time cleanups and spring cleanups, with free estimates and no contracts.",
+      "Paws & Pickup is based in Macomb County and also serves Harper Woods in Wayne County. We offer weekly, biweekly and monthly dog poop pickup, one-time cleanups and spring cleanups, with free estimates and no contracts.",
     image: IMAGES.puppy,
     imageAlt: IMAGE_ALTS.puppy,
     intro: [

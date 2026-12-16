@@ -61,7 +61,8 @@ export function SpringSections() {
             <p>
               Weekly service starts at {money(PRICING.weeklyOneDogMonthly)} per month for one dog
               (each additional dog adds {money(PRICING.weeklyAdditionalDogMonthly)}), biweekly
-              starts at {money(PRICING.biweeklyPerVisit)} per visit, and there are no contracts.
+              starts at {money(PRICING.biweeklyPerVisit)} per visit, monthly starts at{" "}
+              {money(PRICING.monthlyPerVisit)} per visit, and there are no contracts.
             </p>
           </div>
           <p className="mt-6 rounded-xl border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground">

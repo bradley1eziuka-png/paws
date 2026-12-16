@@ -75,8 +75,10 @@ export function Hero() {
             )}
             {/* Phones don't show the At a Glance card, so say what the starting price covers. */}
             <p className="mt-1.5 max-w-xl text-[0.8rem] leading-snug text-white/80 min-[400px]:text-sm lg:hidden">
-              {money(PRICING.weeklyOneDogMonthly)}/month is weekly service for one dog; each
-              additional dog adds {money(PRICING.weeklyAdditionalDogMonthly)}/month.
+              One dog: {money(PRICING.weeklyOneDogMonthly)}/mo weekly ·{" "}
+              {money(PRICING.biweeklyPerVisit)}
+              /visit biweekly · {money(PRICING.monthlyPerVisit)}/visit monthly. Extra dogs add{" "}
+              {money(PRICING.weeklyAdditionalDogMonthly)}.
             </p>
 
             <div className="mt-4 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:items-center sm:gap-3">
@@ -164,8 +166,15 @@ export function Hero() {
                 <Repeat className="mt-0.5 size-5 shrink-0 text-link" aria-hidden />
                 <span>
                   <strong className="block text-primary">Straightforward Pricing</strong>
-                  Weekly from {money(PRICING.weeklyOneDogMonthly)}/month · Biweekly from{" "}
-                  {money(PRICING.biweeklyPerVisit)}/visit
+                  Weekly from {money(PRICING.weeklyOneDogMonthly)}/month
+                  <br />
+                  Biweekly from {money(PRICING.biweeklyPerVisit)}/visit
+                  <br />
+                  Monthly from {money(PRICING.monthlyPerVisit)}/visit
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    Each additional dog adds {money(PRICING.weeklyAdditionalDogMonthly)} (per month
+                    on weekly, per visit on biweekly and monthly).
+                  </span>
                 </span>
               </li>
               <li className="flex gap-3">

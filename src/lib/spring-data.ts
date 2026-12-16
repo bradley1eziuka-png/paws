@@ -133,7 +133,7 @@ export const SPRING_SERVICE: ServiceConfig = {
     },
     {
       q: "Can I switch to weekly service after a spring cleanup?",
-      a: `Yes, and it's the easiest way to keep waste from building up again. Weekly service starts at ${money(PRICING.weeklyOneDogMonthly)} per month for one dog, with each additional dog adding ${money(PRICING.weeklyAdditionalDogMonthly)} per month, and there are no contracts. Biweekly service starts at ${money(PRICING.biweeklyPerVisit)} per visit.`,
+      a: `Yes, and it's the easiest way to keep waste from building up again. Weekly service starts at ${money(PRICING.weeklyOneDogMonthly)} per month for one dog, with each additional dog adding ${money(PRICING.weeklyAdditionalDogMonthly)} per month, and there are no contracts. Biweekly service starts at ${money(PRICING.biweeklyPerVisit)} per visit and monthly service at ${money(PRICING.monthlyPerVisit)} per visit.`,
     },
     {
       q: "Do I need to be home for my estimate?",

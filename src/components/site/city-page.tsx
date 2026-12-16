@@ -20,7 +20,7 @@ const SERVICE_LINKS = [
   {
     label: "Recurring Dog Poop Pickup",
     href: "/services/recurring-pet-waste-removal",
-    body: "Weekly, biweekly, twice-weekly or monthly visits.",
+    body: "Weekly, biweekly, monthly or twice-weekly visits.",
   },
   {
     label: "Spring Dog Poop Cleanup",
@@ -47,7 +47,7 @@ const SERVICE_LINKS = [
 // Confirmed business policies only; nothing city-specific is claimed beyond
 // the service area itself.
 const AT_A_GLANCE = [
-  `Weekly pickup from ${money(PRICING.weeklyOneDogMonthly)}/month, biweekly from ${money(PRICING.biweeklyPerVisit)}/visit`,
+  `Weekly pickup from ${money(PRICING.weeklyOneDogMonthly)}/month, biweekly from ${money(PRICING.biweeklyPerVisit)}/visit, monthly from ${money(PRICING.monthlyPerVisit)}/visit`,
   "Free estimates, no contracts, cancel anytime",
   "You don't need to be home for a yard estimate",
   "Arrival and completion text notifications",

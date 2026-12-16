@@ -54,7 +54,11 @@ export const DEFAULT_CONTENT = {
     },
     {
       q: "How much does biweekly cleanup cost?",
-      a: `Biweekly cleanup starts at ${money(PRICING.biweeklyPerVisit)} per visit. Contact Paws & Pickup for a personalized estimate based on your household.`,
+      a: `Biweekly cleanup starts at ${money(PRICING.biweeklyPerVisit)} per visit for one dog, and each additional dog adds ${money(PRICING.biweeklyAdditionalDogPerVisit)} per visit.`,
+    },
+    {
+      q: "How much does monthly dog poop removal cost?",
+      a: `Monthly dog poop removal starts at ${money(PRICING.monthlyPerVisit)} per visit for one dog, and each additional dog adds ${money(PRICING.monthlyAdditionalDogPerVisit)} per visit. It's a flexible option for owners who need occasional help without committing to more frequent visits.`,
     },
     {
       q: "Do you offer free estimates?",

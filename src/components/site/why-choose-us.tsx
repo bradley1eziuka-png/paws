@@ -38,7 +38,7 @@ const REASONS = [
     icon: CalendarClock,
     title: "Flexible Service",
     description:
-      "Choose from weekly, twice-weekly, biweekly, monthly and one-time cleanup options.",
+      "Choose from weekly, biweekly, monthly, twice-weekly and one-time cleanup options.",
   },
   {
     icon: Home,

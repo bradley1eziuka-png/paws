@@ -64,7 +64,7 @@ function ServiceAreasPage() {
           />
           <div className="mt-8 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             <p>
-              Recurring service is available weekly, twice-weekly, biweekly or monthly, and one-time
+              Recurring service is available weekly, biweekly, monthly or twice-weekly, and one-time
               cleanups are available if you only need a single visit. Households with several dogs
               and larger properties are welcome too.
             </p>
