@@ -97,6 +97,7 @@ function ReviewCard({ review, index }: { review: CustomerReview; index: number }
         <blockquote className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-[#3c4043]">
           {review.text}
         </blockquote>
+        {review.excerpt && <p className="mt-3 text-xs italic text-[#5f6368]">Review excerpt</p>}
       </article>
     </li>
   );
@@ -200,7 +201,7 @@ export function ReviewCarousel({
       </ul>
 
       {view.pages > 1 && (
-        <div className="mt-6 flex items-center justify-center gap-4">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
           <button
             type="button"
             aria-label="Previous reviews"
@@ -210,7 +211,11 @@ export function ReviewCarousel({
           >
             <ChevronLeft className="size-5" aria-hidden />
           </button>
-          <div className="flex items-center gap-2" role="group" aria-label="Choose reviews">
+          <div
+            className="order-last flex w-full flex-wrap items-center justify-center sm:order-none sm:w-auto sm:gap-2"
+            role="group"
+            aria-label="Choose reviews"
+          >
             {Array.from({ length: view.pages }, (_, p) => (
               <button
                 key={p}
@@ -219,12 +224,12 @@ export function ReviewCarousel({
                 aria-current={p === view.page ? "true" : undefined}
                 tabIndex={-1}
                 onClick={() => goToPage(p)}
-                className="flex size-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex h-6 w-[18px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-6"
               >
                 <span
                   className={cn(
                     "block rounded-full transition-all",
-                    p === view.page ? "h-2.5 w-6 bg-primary" : "size-2.5 bg-[#bdc1c6]",
+                    p === view.page ? "h-2.5 w-4 bg-primary sm:w-6" : "size-2.5 bg-[#bdc1c6]",
                   )}
                 />
               </button>

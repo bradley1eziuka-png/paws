@@ -2,9 +2,11 @@ import { ArrowRight, Phone } from "lucide-react";
 
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY } from "@/lib/site-config";
 import { IMAGES } from "@/lib/site-images";
+import { GOOGLE_RATING } from "@/lib/reviews";
 import { SEASON } from "@/lib/season";
 import { ctaButton } from "./buttons";
 import { QuoteCta } from "./quote-cta";
+import { GoogleG, Stars } from "./review-carousel";
 
 export function FinalCta() {
   return (
@@ -41,6 +43,18 @@ export function FinalCta() {
             Call {BUSINESS_PHONE}
           </a>
         </div>
+
+        {GOOGLE_RATING && (
+          <a
+            href="/#reviews"
+            data-cta-source="final-reviews"
+            className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-bold text-white/90 underline-offset-4 hover:text-white hover:underline"
+          >
+            <Stars decorative className="gap-px [&_svg]:size-4" />
+            <GoogleG className="size-4" />
+            {`${GOOGLE_RATING.value} on Google · ${GOOGLE_RATING.count} Reviews`}
+          </a>
+        )}
       </div>
     </section>
   );

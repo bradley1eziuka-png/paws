@@ -75,6 +75,31 @@ const reviewsSrc = readFileSync(join(root, "src/lib/reviews.ts"), "utf8");
 const verified = reviewsSrc.match(
   /GOOGLE_RATING[^=]*=\s*\{[^}]*verifiedOn:\s*"(\d{4}-\d{2}-\d{2})"/,
 );
+// Rating/count sanity: the count must cover at least the written reviews, must not
+// be the unmerged duplicate-profile total, and the written reviews must be unique.
+const countMatch = reviewsSrc.match(/GOOGLE_RATING[^=]*=\s*\{[^}]*count:\s*(\d+)/);
+const writtenReviews = [...reviewsSrc.matchAll(/^\s{4}name:\s*"([^"]+)"/gm)].map((m) => m[1]);
+if (new Set(writtenReviews).size !== writtenReviews.length)
+  problems.push("src/lib/reviews.ts has duplicate reviewer names");
+if (countMatch && Number(countMatch[1]) < writtenReviews.length)
+  problems.push(
+    `GOOGLE_RATING.count (${countMatch[1]}) is lower than the ${writtenReviews.length} written reviews`,
+  );
+if (countMatch && Number(countMatch[1]) >= 26)
+  problems.push(
+    "GOOGLE_RATING.count is 26 or more: only raise it after the duplicate profiles are merged and the total is verified",
+  );
+{
+  // Real schema usage looks like `"@type": "AggregateRating"` (quoted); comments don't.
+  const schemaUse =
+    /["']@type["']\s*:\s*["'](?:AggregateRating|Review)["']|["']aggregateRating["']\s*:/;
+  for (const f of walk(join(root, "src")).filter((f) => /\.(tsx?|json)$/.test(f)))
+    if (schemaUse.test(readFileSync(f, "utf8")))
+      problems.push(
+        `${relative(root, f)}: Review / AggregateRating structured data is not allowed`,
+      );
+}
+
 if (verified) {
   const days = (Date.now() - Date.parse(verified[1])) / 86_400_000;
   if (days > 90)
