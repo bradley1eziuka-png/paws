@@ -1,17 +1,15 @@
 import { ChevronRight } from "lucide-react";
 
-import { GOOGLE_RATING } from "@/lib/reviews";
+import { GOOGLE_RATING, HERO_BADGE_LABEL } from "@/lib/reviews";
 import { cn } from "@/lib/utils";
 import { GoogleG, Stars } from "./review-carousel";
 
 // Hero trust link to the on-page Google reviews section (#reviews). A solid white
 // pill so the stars and text stay readable on any part of the hero photo. The
-// rating and count come only from GOOGLE_RATING (src/lib/reviews.ts); if that is
+// wording comes only from HERO_BADGE_LABEL (src/lib/reviews.ts); if GOOGLE_RATING is
 // null it reads "Read Our Google Reviews" with no numbers.
 export function GoogleReviewsBadge({ source, className }: { source: string; className?: string }) {
-  const label = GOOGLE_RATING
-    ? `${GOOGLE_RATING.value} on Google · ${GOOGLE_RATING.count} Reviews`
-    : "Read Our Google Reviews";
+  const label = GOOGLE_RATING ? HERO_BADGE_LABEL : "Read Our Google Reviews";
   return (
     <a
       href="#reviews"

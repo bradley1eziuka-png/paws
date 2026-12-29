@@ -137,3 +137,8 @@ export const GOOGLE_RATING: { value: string; count: number; verifiedOn: string }
   count: 21,
   verifiedOn: "2026-12-22",
 };
+
+// Hero badge wording. Owner-supplied (Dec 29 2026): the profile now has 26 five-star
+// reviews, shown as "25+" for headroom. Hand-typed like GOOGLE_RATING, no sync.
+// The review summary and final-CTA line still read GOOGLE_RATING.
+export const HERO_BADGE_LABEL = "25+ 5 Star Reviews";

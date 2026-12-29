@@ -58,7 +58,10 @@ function walk(dir, out = []) {
 const GOOGLE_RATING_CLAIM = /\b[0-5]\.\d\s+(?:out of 5\s+)?on google\b/i;
 const GOOGLE_RATING_ALLOWED = new Set(["src/lib/reviews.ts"]);
 const STAR_RATING = /\bfive.star|\b5.star/i;
-const STAR_RATING_ALLOWED = new Set(["src/components/site/review-carousel.tsx"]);
+const STAR_RATING_ALLOWED = new Set([
+  "src/components/site/review-carousel.tsx",
+  "src/lib/reviews.ts",
+]);
 for (const file of [...walk(join(root, "src")), ...walk(join(root, "public"))]) {
   if (/\.(png|jpe?g|webp|ico|gen\.ts)$/i.test(file)) continue;
   const text = readFileSync(file, "utf8");
